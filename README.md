@@ -44,6 +44,23 @@ Um projeto do Pages por marca, ligado a este repositório, com o build feito pel
 
 A CI do GitHub só confere o build e os links; como o repositório é público, ela não gasta minutos pagos.
 
+### Formulário de contato (SITES-12)
+
+O formulário (contato nas páginas de contato e na Home da SR Adv, inscrição no topo da Home da SR GJ) grava na
+Pampufa da empresa: a pessoa vira Interessado e abre uma providência. Ele só aparece com as duas variáveis abaixo
+no projeto do Pages; sem elas, o site fica com o WhatsApp e o e-mail. Se a Pampufa não responder, a pessoa vê o
+WhatsApp e o e-mail já com o que escreveu.
+
+| Variável | Valor |
+|---|---|
+| `PUBLIC_FORMULARIO_URL` | `https://contato.pampufa.com.br` |
+| `PUBLIC_TURNSTILE_SITEKEY` | a *site key* do widget do Turnstile (pública; o segredo fica só na Pampufa) |
+
+A chave de cada site na Pampufa está em `marcas/<marca>/marca.ts` (`formulario.chave`; não é segredo). Endereço novo
+do site (o `*.pages.dev`, um domínio) precisa entrar nas origens aceitas: `pampufa site origens --produto <sr-adv|sr-gj>
+--incluir https://...`. Para testar localmente, a Cloudflare tem uma *site key* de teste que sempre passa
+(`1x00000000000000000000AA`), e a Pampufa de desenvolvimento aceita `http://127.0.0.1:<porta>`.
+
 ## Direitos
 
 O conteúdo (textos, fotos, logos e marcas) pertence à Sarah Resende Advocacia e à SR Gestão Jurídica, com todos os

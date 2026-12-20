@@ -50,6 +50,17 @@ export const marca: Marca = {
     { rotulo: 'Política de Cookies', href: '/política-de-cookies' },
   ],
   botaoWhatsapp: 'redondo',
+  // SITES-12: grava na Pampufa da SR GJ (produto sr-gj). Campos e mensagem de sucesso como no Wix.
+  formulario: {
+    chave: 'srgj-7e40f7588f3f1b8c',
+    campos: ['nome', 'sobrenome', 'assunto', 'mensagem'],
+    consentimentoContato: 'Autorizo a SR Gestão Jurídica a usar estes dados para responder ao meu contato.',
+    consentimentoInscricao:
+      'Autorizo a SR Gestão Jurídica a me enviar novidades por e-mail. Posso cancelar quando quiser.',
+    politica: '/política-de-privacidade',
+    sucessoContato: 'Email enviado com sucesso.',
+    sucessoInscricao: 'Email enviado com sucesso.',
+  },
 };
 
 /** Link do WhatsApp com uma mensagem pronta (ex.: o plano de mentoria escolhido). */

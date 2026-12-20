@@ -1,23 +1,36 @@
 ---
 // Como no Wix: à esquerda o "Contato", à direita "Disponível por aqui" sobre a foto do prédio.
-// O formulário do Wix dá lugar ao WhatsApp e ao e-mail até o SITES-12 (formulário da Pampufa).
+// O formulário (campos do Wix) grava na Pampufa da SR GJ (SITES-12); sem ele configurado no build, ficam o
+// WhatsApp e o e-mail.
 // No Wix, o link do e-mail apontava por engano para info@meusite.com; aqui vai para o e-mail escrito na tela.
 import { Image } from 'astro:assets';
 import Base from '@tema/layouts/Base.astro';
 import Icone from '@tema/componentes/Icone.astro';
+import FormularioSite from '@tema/componentes/FormularioSite.astro';
+import { configFormulario } from '@tema/tipos';
 import { marca, whatsappCom } from '@marca/marca';
 import fachada from '../imagens/fachada-predio.jpg';
 
 const { contato } = marca;
 const whats = whatsappCom(contato.mensagemWhatsapp);
 const instagram = marca.redes.find((r) => r.rede === 'instagram');
+const comFormulario = configFormulario(marca) !== null;
 ---
 
 <Base titulo="Contato" descricao="Fale com a SR Gestão Jurídica pelo WhatsApp ou por e-mail.">
   <section class="contato">
     <div class="contato__fale">
       <h1>Contato</h1>
-      <p>Fale com a nossa equipe pelo WhatsApp ou por e-mail.</p>
+      {
+        comFormulario ? (
+          <>
+            <FormularioSite marca={marca} fundo="claro" classeBotao="botao-gj" />
+            <p class="contato__ou">Prefere conversar agora?</p>
+          </>
+        ) : (
+          <p>Fale com a nossa equipe pelo WhatsApp ou por e-mail.</p>
+        )
+      }
       <a class="botao-gj" href={whats} target="_blank" rel="noopener">
         <Icone rede="whatsapp" tamanho={20} />
         Conversar pelo WhatsApp
@@ -75,6 +88,9 @@ const instagram = marca.redes.find((r) => r.rede === 'instagram');
     margin: 0 0 1rem;
     font-size: 1.05rem;
     text-align: center;
+  }
+  .contato__ou {
+    margin: 1.5rem 0 0 !important;
   }
   .botao-gj--contorno {
     background: transparent;

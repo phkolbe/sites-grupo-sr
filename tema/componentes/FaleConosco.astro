@@ -1,17 +1,30 @@
 ---
-// Enquanto o formulário da Pampufa não existe (SITES-12, decisão ST5), o contato é por WhatsApp e e-mail.
+// Fale conosco: o formulário que grava na Pampufa (SITES-12) e, ao lado, o WhatsApp e o e-mail. Sem o
+// formulário configurado no build, ficam só os dois botões, como antes.
 import Icone from './Icone.astro';
-import { linkWhatsapp, type Marca } from '../tipos';
+import FormularioSite from './FormularioSite.astro';
+import { configFormulario, linkWhatsapp, type Marca } from '../tipos';
 
 interface Props {
   marca: Marca;
   fundo?: 'escuro' | 'claro';
 }
 const { marca, fundo = 'escuro' } = Astro.props;
+const comFormulario = configFormulario(marca) !== null;
 ---
 
 <div class:list={['fale', `fale--${fundo}`]}>
-  <p class="fale__texto">Conte o seu caso. Respondemos pelo WhatsApp ou por e-mail.</p>
+  {
+    comFormulario ? (
+      <>
+        <p class="fale__texto">Conte o seu caso. Respondemos em breve.</p>
+        <FormularioSite marca={marca} fundo={fundo} />
+        <p class="fale__ou">Prefere conversar agora?</p>
+      </>
+    ) : (
+      <p class="fale__texto">Conte o seu caso. Respondemos pelo WhatsApp ou por e-mail.</p>
+    )
+  }
   <a class="botao botao--cheio" href={linkWhatsapp(marca)} target="_blank" rel="noopener">
     <Icone rede="whatsapp" tamanho={20} />
     Conversar pelo WhatsApp
@@ -27,11 +40,21 @@ const { marca, fundo = 'escuro' } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
-    max-width: 26rem;
+    max-width: 34rem;
   }
   .fale__texto {
     margin: 0 0 0.3rem;
     font-size: 1.05rem;
+  }
+  .fale__ou {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+  }
+  .fale--escuro .fale__ou {
+    color: var(--cor-clara);
+  }
+  .fale--claro .fale__ou {
+    color: var(--cor-primaria);
   }
   .fale--escuro .fale__texto {
     color: var(--cor-clara);

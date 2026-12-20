@@ -34,4 +34,11 @@ export const marca: Marca = {
     { rede: 'linkedin', href: 'https://www.linkedin.com/company/sarah-resende-advocacia/', rotulo: 'LinkedIn' },
   ],
   rodape: '©2024 por SR',
+  // SITES-12: grava na Pampufa da SR Adv (produto sr-adv).
+  formulario: {
+    chave: 'sradv-9c1463d709279b08',
+    campos: ['nome', 'telefone', 'mensagem'],
+    consentimentoContato: 'Autorizo a Sarah Resende Advocacia a usar estes dados para responder ao meu contato.',
+    sucessoContato: 'Mensagem enviada. Respondemos em breve.',
+  },
 };

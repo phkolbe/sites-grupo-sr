@@ -11,6 +11,23 @@ export interface ItemMenu {
   externo?: boolean;
 }
 
+/** Campos do formulário de contato (o e-mail é sempre pedido). */
+export type CampoContato = 'nome' | 'sobrenome' | 'telefone' | 'assunto' | 'mensagem';
+
+/** Formulário do site, que grava na Pampufa da empresa (SITES-12). */
+export interface FormularioDaMarca {
+  /** Chave pública do site na Pampufa (não é segredo: só diz de qual empresa é o envio). */
+  chave: string;
+  campos: CampoContato[];
+  /** O que a pessoa autoriza ao marcar a caixa (LGPD); vai junto do envio. */
+  consentimentoContato: string;
+  consentimentoInscricao?: string;
+  /** Página da política de privacidade, citada ao lado do consentimento. */
+  politica?: string;
+  sucessoContato: string;
+  sucessoInscricao?: string;
+}
+
 export interface Marca {
   id: 'sr-adv' | 'sr-gj';
   /** Nome completo, usado no título das páginas e no logo. */
@@ -44,6 +61,16 @@ export interface Marca {
   linksRodape?: ItemMenu[];
   /** "texto": botão com a frase (padrão); "redondo": só o ícone, verde. */
   botaoWhatsapp?: 'texto' | 'redondo';
+  formulario?: FormularioDaMarca;
+}
+
+/** Endereço da rota pública da Pampufa e chave do widget do Turnstile (variáveis do build, no
+ * projeto do Cloudflare Pages). Sem as duas, o site não mostra o formulário: fica o WhatsApp e o e-mail. */
+export function configFormulario(m: Marca): { url: string; sitekey: string } | null {
+  const base = (import.meta.env.PUBLIC_FORMULARIO_URL ?? '').replace(/\/+$/, '');
+  const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+  if (!m.formulario || !base || !sitekey) return null;
+  return { url: `${base}/api/v1/publico/sites/${m.formulario.chave}/envio`, sitekey };
 }
 
 export function linkWhatsapp(m: Marca): string {

@@ -1,0 +1,398 @@
+---
+// Formulário do site (SITES-12): contato ou inscrição, gravados na Pampufa da empresa (a pessoa vira
+// Interessado e abre uma providência). Sem a configuração (variáveis do build), nada aparece e o site
+// segue com o WhatsApp e o e-mail. Se a Pampufa não responder, a pessoa vê o WhatsApp (com a mensagem
+// que escreveu) e o e-mail, sem perder o que digitou.
+//
+// Proteções: o Cloudflare Turnstile (só aparece quando precisa), um campo isca escondido e o
+// consentimento da LGPD, que vai junto do envio com o texto que a pessoa viu.
+import Icone from './Icone.astro';
+import { configFormulario, linkWhatsapp, type CampoContato, type Marca } from '../tipos';
+
+interface Props {
+  marca: Marca;
+  tipo?: 'contato' | 'inscricao';
+  /** "escuro": texto claro sobre fundo escuro; "claro": texto escuro sobre fundo claro. */
+  fundo?: 'escuro' | 'claro';
+  /** Classe dos botões da marca (ex.: botao-gj); sem ela, o botão do tema. */
+  classeBotao?: string;
+}
+const { marca, tipo = 'contato', fundo = 'claro', classeBotao } = Astro.props;
+const config = configFormulario(marca);
+const f = marca.formulario;
+const inscricao = tipo === 'inscricao';
+const consentimento = inscricao ? (f?.consentimentoInscricao ?? f?.consentimentoContato) : f?.consentimentoContato;
+const sucesso = inscricao ? (f?.sucessoInscricao ?? f?.sucessoContato) : f?.sucessoContato;
+const campos: CampoContato[] = inscricao ? [] : (f?.campos ?? []);
+const id = `form-${tipo}`;
+const ROTULOS: Record<CampoContato, string> = {
+  nome: 'Nome',
+  sobrenome: 'Sobrenome',
+  telefone: 'Telefone',
+  assunto: 'Assunto',
+  mensagem: 'Mensagem',
+};
+const obrigatorio = (c: CampoContato) => c === 'nome' || c === 'mensagem';
+// O e-mail vem depois dos dados da pessoa e antes do assunto e da mensagem (como no Wix).
+const antes = campos.filter((c) => c !== 'assunto' && c !== 'mensagem');
+const depois = campos.filter((c) => c === 'assunto' || c === 'mensagem');
+---
+
+{
+  config && f && consentimento && (
+    <form
+      class:list={['fs', `fs--${fundo}`, `fs--${tipo}`]}
+      data-formulario-site
+      data-url={config.url}
+      data-sitekey={config.sitekey}
+      data-tipo={tipo}
+      data-whatsapp={marca.contato.whatsapp}
+      data-email={marca.contato.email}
+      novalidate
+    >
+      {antes.map((c) =>
+        c === 'mensagem' ? (
+          <div class="fs__campo fs__campo--largo">
+            <label for={`${id}-${c}`}>{ROTULOS[c]}{obrigatorio(c) && ' *'}</label>
+            <textarea id={`${id}-${c}`} name={c} rows="5" maxlength="4000" required={obrigatorio(c)} />
+          </div>
+        ) : (
+          <div class:list={['fs__campo', { 'fs__campo--largo': c === 'assunto' }]}>
+            <label for={`${id}-${c}`}>{ROTULOS[c]}{obrigatorio(c) && ' *'}</label>
+            <input
+              id={`${id}-${c}`}
+              name={c}
+              type={c === 'telefone' ? 'tel' : 'text'}
+              autocomplete={c === 'nome' ? 'given-name' : c === 'sobrenome' ? 'family-name' : c === 'telefone' ? 'tel' : 'off'}
+              maxlength={c === 'telefone' ? 40 : 160}
+              required={obrigatorio(c)}
+            />
+          </div>
+        ),
+      )}
+      <div class:list={['fs__campo', { 'fs__campo--largo': !inscricao }]}>
+        <label for={`${id}-email`} class:list={{ 'sr-only': inscricao }}>E-mail *</label>
+        <div class="fs__linha">
+          <input
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="200"
+            required
+            placeholder={inscricao ? 'Email*' : undefined}
+          />
+          {inscricao && <button type="submit" class:list={[classeBotao ?? 'fs__botao']}>Enviar</button>}
+        </div>
+      </div>
+      {depois.map((c) =>
+        c === 'mensagem' ? (
+          <div class="fs__campo fs__campo--largo">
+            <label for={`${id}-${c}`}>{ROTULOS[c]}{obrigatorio(c) && ' *'}</label>
+            <textarea id={`${id}-${c}`} name={c} rows="5" maxlength="4000" required={obrigatorio(c)} />
+          </div>
+        ) : (
+          <div class:list={['fs__campo', { 'fs__campo--largo': c === 'assunto' }]}>
+            <label for={`${id}-${c}`}>{ROTULOS[c]}{obrigatorio(c) && ' *'}</label>
+            <input
+              id={`${id}-${c}`}
+              name={c}
+              type={c === 'telefone' ? 'tel' : 'text'}
+              autocomplete={c === 'nome' ? 'given-name' : c === 'sobrenome' ? 'family-name' : c === 'telefone' ? 'tel' : 'off'}
+              maxlength={c === 'telefone' ? 40 : 160}
+              required={obrigatorio(c)}
+            />
+          </div>
+        ),
+      )}
+      <div class="fs__isca" aria-hidden="true">
+        <label for={`${id}-website`}>Não preencha</label>
+        <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <label class="fs__consentimento">
+        <input type="checkbox" name="consentimento" required />
+        <span>
+          <span data-consentimento-texto>{consentimento}</span>
+          {f.politica && (
+            <>
+              {' '}Veja a <a href={f.politica} target="_blank" rel="noopener">Política de Privacidade</a>.
+            </>
+          )}
+        </span>
+      </label>
+      <div class="fs__turnstile" data-turnstile />
+      {!inscricao && <button type="submit" class:list={[classeBotao ?? 'fs__botao']}>Enviar</button>}
+      <p class="fs__aviso" role="status" aria-live="polite" data-aviso data-sucesso={sucesso} />
+      <div class="fs__falha" data-falha hidden>
+        <p>Não conseguimos enviar agora. Fale com a gente por aqui, o que você escreveu já vai junto:</p>
+        <a class="fs__alternativa" data-falha-whatsapp href={linkWhatsapp(marca)} target="_blank" rel="noopener">
+          <Icone rede="whatsapp" tamanho={18} />
+          WhatsApp
+        </a>
+        <a class="fs__alternativa" data-falha-email href={`mailto:${marca.contato.email}`}>
+          {marca.contato.email}
+        </a>
+      </div>
+    </form>
+  )
+}
+
+<script>
+  // Um script para todos os formulários da página (o Astro o inclui uma vez).
+  type Turnstile = {
+    render: (el: HTMLElement, opcoes: Record<string, unknown>) => string;
+    reset: (id: string) => void;
+    getResponse: (id: string) => string | undefined;
+  };
+  const w = window as unknown as { turnstile?: Turnstile; aoCarregarTurnstile?: () => void };
+  const formularios = [...document.querySelectorAll<HTMLFormElement>('form[data-formulario-site]')];
+  const widgets = new Map<HTMLFormElement, string>();
+
+  function prepararTurnstile() {
+    for (const form of formularios) {
+      const caixa = form.querySelector<HTMLElement>('[data-turnstile]');
+      if (!caixa || !w.turnstile || widgets.has(form)) continue;
+      widgets.set(
+        form,
+        w.turnstile.render(caixa, {
+          sitekey: form.dataset.sitekey,
+          appearance: 'interaction-only',
+          language: 'pt-br',
+          action: form.dataset.tipo,
+        }),
+      );
+    }
+  }
+
+  if (formularios.length) {
+    w.aoCarregarTurnstile = prepararTurnstile;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=aoCarregarTurnstile';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  async function tokenDe(form: HTMLFormElement): Promise<string> {
+    // Com "interaction-only", o token chega sozinho em segundos; sem ele, a Pampufa recusa e a
+    // pessoa vê o WhatsApp e o e-mail.
+    for (let i = 0; i < 20; i++) {
+      const id = widgets.get(form);
+      const token = id && w.turnstile ? w.turnstile.getResponse(id) : undefined;
+      if (token) return token;
+      await espera(250);
+    }
+    return '';
+  }
+
+  function texto(form: HTMLFormElement, nome: string): string {
+    const el = form.elements.namedItem(nome) as HTMLInputElement | HTMLTextAreaElement | null;
+    return el ? el.value.trim() : '';
+  }
+
+  function mostrarFalha(form: HTMLFormElement, dados: Record<string, string>) {
+    const falha = form.querySelector<HTMLElement>('[data-falha]');
+    if (!falha) return;
+    const linhas = [
+      dados.nome && `Nome: ${dados.nome}`,
+      dados.telefone && `Telefone: ${dados.telefone}`,
+      `E-mail: ${dados.email}`,
+      dados.assunto && `Assunto: ${dados.assunto}`,
+      dados.mensagem,
+    ].filter(Boolean);
+    const corpo = form.dataset.tipo === 'inscricao' ? `Quero receber novidades. ${linhas.join('\n')}` : linhas.join('\n');
+    const whats = falha.querySelector<HTMLAnchorElement>('[data-falha-whatsapp]');
+    const email = falha.querySelector<HTMLAnchorElement>('[data-falha-email]');
+    if (whats) whats.href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(corpo)}`;
+    if (email) {
+      const assunto = dados.assunto || (form.dataset.tipo === 'inscricao' ? 'Quero receber novidades' : 'Contato pelo site');
+      email.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    }
+    falha.hidden = false;
+  }
+
+  for (const form of formularios) {
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const aviso = form.querySelector<HTMLElement>('[data-aviso]')!;
+      const falha = form.querySelector<HTMLElement>('[data-falha]');
+      const botao = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (falha) falha.hidden = true;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const consentimento = form.querySelector<HTMLInputElement>('input[name="consentimento"]')!;
+      const nome = [texto(form, 'nome'), texto(form, 'sobrenome')].filter(Boolean).join(' ');
+      const dados: Record<string, string> = {
+        nome,
+        email: texto(form, 'email'),
+        telefone: texto(form, 'telefone'),
+        assunto: texto(form, 'assunto'),
+        mensagem: texto(form, 'mensagem'),
+      };
+      aviso.textContent = 'Enviando…';
+      if (botao) botao.disabled = true;
+      try {
+        const corpo = {
+          tipo: form.dataset.tipo,
+          ...Object.fromEntries(Object.entries(dados).filter(([, v]) => v)),
+          consentimento: consentimento.checked,
+          consentimento_texto: form.querySelector('[data-consentimento-texto]')?.textContent?.trim() ?? '',
+          turnstile: await tokenDe(form),
+          website: texto(form, 'website'),
+        };
+        // text/plain: o navegador não faz o pré-voo (OPTIONS); a Pampufa lê o JSON do corpo.
+        const resposta = await fetch(form.dataset.url!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(corpo),
+        });
+        if (resposta.status === 201) {
+          form.reset();
+          aviso.textContent = aviso.dataset.sucesso ?? 'Enviado.';
+        } else if (resposta.status === 422) {
+          const erro = (await resposta.json().catch(() => ({}))) as { title?: string };
+          aviso.textContent = erro.title ? `${erro.title}.` : 'Confira os campos.';
+        } else {
+          aviso.textContent = '';
+          mostrarFalha(form, dados);
+        }
+      } catch {
+        aviso.textContent = '';
+        mostrarFalha(form, dados);
+      } finally {
+        if (botao) botao.disabled = false;
+        const id = widgets.get(form);
+        if (id && w.turnstile) w.turnstile.reset(id);
+      }
+    });
+  }
+</script>
+
+<style>
+  .fs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+    max-width: 34rem;
+    width: 100%;
+  }
+  .fs--inscricao {
+    grid-template-columns: 1fr;
+    max-width: 30rem;
+    margin: 2rem auto 0;
+  }
+  .fs__campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .fs__campo--largo,
+  .fs__consentimento,
+  .fs__turnstile,
+  .fs__aviso,
+  .fs__falha {
+    grid-column: 1 / -1;
+  }
+  .fs label {
+    font-size: 0.95rem;
+  }
+  .fs input[type='text'],
+  .fs input[type='email'],
+  .fs input[type='tel'],
+  .fs textarea {
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgb(0 0 0 / 0.35);
+    border-radius: 2px;
+    background: #fff;
+    color: #111;
+    width: 100%;
+    min-width: 0;
+  }
+  .fs textarea {
+    resize: vertical;
+  }
+  .fs__linha {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .fs--inscricao .fs__linha input {
+    flex: 1;
+  }
+  .fs--inscricao .fs__linha button {
+    min-width: auto;
+  }
+  .fs__consentimento {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    font-size: 0.85rem !important;
+    line-height: 1.4;
+    text-align: left;
+  }
+  .fs__consentimento input {
+    margin-top: 0.2rem;
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .fs__consentimento a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .fs__isca {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .fs__botao {
+    justify-self: start;
+    padding: 0.75rem 2rem;
+    font-family: var(--fonte-menu);
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 2px;
+    background: var(--cor-destaque);
+    color: #fff;
+    cursor: pointer;
+  }
+  .fs button[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .fs__aviso {
+    margin: 0;
+    min-height: 1.2em;
+    font-weight: 600;
+  }
+  .fs__falha p {
+    margin: 0 0 0.6rem;
+  }
+  .fs__alternativa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 1rem 0.4rem 0;
+    color: inherit;
+    font-weight: 600;
+  }
+  .fs--escuro {
+    color: #fff;
+  }
+  .fs--claro {
+    color: var(--cor-primaria);
+  }
+  @media (max-width: 560px) {
+    .fs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

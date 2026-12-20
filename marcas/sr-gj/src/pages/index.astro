@@ -1,8 +1,11 @@
 ---
 // Início da SR Gestão Jurídica: o mesmo desenho do Wix. As fotos do banco do Wix deram lugar a fotos gratuitas
-// parecidas do Unsplash (CREDITOS.md); o vídeo do topo virou foto; a captura de e-mail sai até o SITES-12.
+// parecidas do Unsplash (CREDITOS.md); o vídeo do topo virou foto. A captura de e-mail do topo grava na Pampufa
+// (SITES-12: a pessoa vira Interessado e abre uma providência); sem o formulário configurado, ela não aparece.
 import { Image } from 'astro:assets';
 import Base from '@tema/layouts/Base.astro';
+import FormularioSite from '@tema/componentes/FormularioSite.astro';
+import { marca } from '@marca/marca';
 import cidade from '../imagens/cidade-noite-aerea.jpg';
 import corredor from '../imagens/corredor-branco.jpg';
 import executivo from '../imagens/executivo-terno-azul.jpg';
@@ -54,6 +57,7 @@ const faq = [
         Leve seu <span class="ouro">escritório</span> a um nível <span class="ouro">superior</span>
       </h1>
       <p>Gestão Jurídica para organização e eficiência, com resultados reais que impulsionam o crescimento sustentável</p>
+      <FormularioSite marca={marca} tipo="inscricao" fundo="escuro" classeBotao="botao-gj" />
     </div>
   </section>
 
