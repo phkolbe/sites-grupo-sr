@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import type { Marca } from '../tipos';
+import Icone from './Icone.astro';
+import type { ItemMenu, Marca } from '../tipos';
 
 interface Props {
   marca: Marca;
@@ -9,6 +10,7 @@ const { marca } = Astro.props;
 const atual = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const ativo = (href: string) =>
   href === '/' ? atual === '/' || atual === '/index' : atual === href || atual.startsWith(href + '/');
+const ativoItem = (item: ItemMenu): boolean => ativo(item.href) || (item.filhos ?? []).some((f) => ativo(f.href));
 ---
 
 <header class="cabecalho">
@@ -29,15 +31,50 @@ const ativo = (href: string) =>
     <nav id="menu-principal" class="cabecalho__menu" aria-label="Site">
       <ul>
         {
-          marca.menu.map((item) => (
-            <li>
-              <a href={item.href} aria-current={ativo(item.href) ? 'page' : undefined}>
-                {item.rotulo}
-              </a>
-            </li>
-          ))
+          marca.menu.map((item) =>
+            item.filhos ? (
+              <li class="cabecalho__grupo">
+                <a href={item.href} aria-current={ativoItem(item) ? 'page' : undefined}>
+                  {item.rotulo}
+                </a>
+                <ul class="cabecalho__sub">
+                  {item.filhos.map((f) => (
+                    <li>
+                      <a href={f.href} aria-current={ativo(f.href) ? 'page' : undefined}>
+                        {f.rotulo}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={!item.externo && ativo(item.href) ? 'page' : undefined}
+                  target={item.externo ? '_blank' : undefined}
+                  rel={item.externo ? 'noopener' : undefined}
+                >
+                  {item.rotulo}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
+      {
+        marca.redesNoCabecalho && (
+          <ul class="cabecalho__redes">
+            {marca.redes.map((r) => (
+              <li>
+                <a href={r.href} target="_blank" rel="noopener" aria-label={r.rotulo}>
+                  <Icone rede={r.rede} tamanho={20} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </nav>
   </div>
 </header>
@@ -78,30 +115,71 @@ const ativo = (href: string) =>
   .cabecalho__nome {
     display: block;
     padding: 1rem 0;
-    color: var(--cor-clara);
+    color: var(--nome-cor, var(--cor-clara));
     font-family: var(--fonte-titulo);
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: var(--nome-tamanho, 1.2rem);
+    white-space: nowrap;
+  }
+  .cabecalho__menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
   }
   .cabecalho__menu ul {
     display: flex;
-    gap: clamp(1rem, 4vw, 4.5rem);
+    gap: var(--menu-espaco, clamp(1rem, 4vw, 4.5rem));
     list-style: none;
     margin: 0;
     padding: 0;
   }
   .cabecalho__menu a {
     font-family: var(--fonte-menu);
-    font-weight: 300;
-    font-size: 0.875rem;
+    font-weight: var(--menu-peso, 300);
+    font-size: var(--menu-tamanho, 0.875rem);
     letter-spacing: 0.02em;
-    text-transform: uppercase;
+    text-transform: var(--menu-caixa, uppercase);
     color: var(--cor-clara);
     text-decoration: none;
   }
   .cabecalho__menu a:hover,
   .cabecalho__menu a[aria-current='page'] {
     color: var(--cor-destaque);
+  }
+  .cabecalho__grupo {
+    position: relative;
+  }
+  .cabecalho__menu .cabecalho__sub {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    min-width: 16rem;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.6rem 0;
+    background: var(--cabecalho-fundo);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 0.2);
+  }
+  .cabecalho__sub a {
+    display: block;
+    padding: 0.55rem 1rem;
+    text-transform: none;
+  }
+  .cabecalho__grupo:hover .cabecalho__sub,
+  .cabecalho__grupo:focus-within .cabecalho__sub {
+    display: flex;
+  }
+  /* Altura igual em todos os itens; no do submenu, ela é a ponte para o mouse não perder o hover. */
+  .cabecalho__menu > ul > li > a {
+    display: inline-block;
+    padding: 0.6rem 0;
+  }
+  .cabecalho__menu .cabecalho__redes {
+    gap: 0.8rem;
+  }
+  .cabecalho__redes a {
+    display: block;
   }
   .cabecalho__abrir {
     display: none;
@@ -141,7 +219,23 @@ const ativo = (href: string) =>
       padding: 1rem var(--margem) 1.5rem;
     }
     .cabecalho__menu.aberto {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cabecalho__menu .cabecalho__sub {
+      display: flex;
+      position: static;
+      box-shadow: none;
+      padding: 0.4rem 0 0 1rem;
+      min-width: 0;
+      gap: 0.4rem;
+    }
+    .cabecalho__sub a {
+      padding: 0.2rem 0;
+    }
+    .cabecalho__menu .cabecalho__redes {
+      flex-direction: row;
     }
     .cabecalho__menu ul {
       flex-direction: column;
@@ -149,6 +243,9 @@ const ativo = (href: string) =>
     }
     .cabecalho__menu a {
       font-size: 1rem;
+    }
+    .cabecalho__nome {
+      font-size: min(var(--nome-tamanho, 1.2rem), 1.35rem);
     }
   }
 </style>

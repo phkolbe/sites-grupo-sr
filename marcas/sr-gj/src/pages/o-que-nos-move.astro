@@ -1,0 +1,83 @@
+---
+// No Wix: /copy-of-sobre-nós (o _redirects leva o endereço antigo para cá).
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import OuvirVoce from '../componentes/OuvirVoce.astro';
+import predios from '../imagens/predios-vidro.jpg';
+---
+
+<Base
+  titulo="O que nos move"
+  descricao="A SR Gestão Jurídica nasceu com o propósito de transformar a forma como advogados e escritórios gerem seu negócio."
+>
+  <section class="move">
+    <div class="move__dentro">
+      <div class="move__texto">
+        <h1 class="sr-only">O que nos move</h1>
+        <p>
+          A SR Gestão Jurídica nasceu com o <b>propósito</b> de <b>transformar</b> a forma como advogados e
+          escritórios gerem <b>seu negócio</b>.
+        </p>
+        <p>
+          Com uma <b>visão prática e estratégica</b>, ajudamos profissionais do Direito a estruturarem <b>processos</b>,
+          organizarem rotinas e aplicarem estratégias que <b>aumentam eficiência, lucratividade e resultados reais</b>.
+        </p>
+        <p>
+          Nosso trabalho é profissionalizar a <b>gestão jurídica</b>, liberar o tempo dos advogados e possibilitar que
+          sócios e líderes foquem no que realmente importa:
+          <b>o crescimento sustentável do escritório e a entrega de valor ao cliente.</b>
+        </p>
+      </div>
+      <Image class="move__foto" src={predios} alt="" widths={[600, 1200]} sizes="(max-width: 760px) 100vw, 588px" />
+    </div>
+  </section>
+  <OuvirVoce />
+</Base>
+
+<style>
+  .move {
+    background: var(--cor-escura);
+    padding: 1.25rem var(--margem);
+  }
+  .move__dentro {
+    max-width: var(--largura);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 392fr 588fr;
+    min-height: 42.7rem;
+  }
+  .move__texto {
+    padding: 5rem 1.1rem 3rem;
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .move__texto p {
+    margin: 0 0 3.5rem;
+  }
+  .move__texto b {
+    font-weight: 400;
+    color: var(--cor-destaque);
+  }
+  .move__foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @media (max-width: 760px) {
+    .move__dentro {
+      grid-template-columns: 1fr;
+    }
+    .move__texto {
+      padding: 2.5rem 0.25rem 1rem;
+    }
+    .move__texto p {
+      margin-bottom: 2rem;
+    }
+    .move__foto {
+      aspect-ratio: 588 / 683;
+      height: auto;
+    }
+  }
+</style>

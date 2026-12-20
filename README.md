@@ -18,7 +18,7 @@ marcas/sr-adv/           Sarah Resende Advocacia
   src/conteudo/posts/    os posts do blog, um arquivo .md por post (o nome é o endereço /post/<nome>)
   src/imagens/           fotos (o build otimiza)
   public/                favicon, robots.txt, _redirects e _headers do Cloudflare Pages
-marcas/sr-gj/            SR Gestão Jurídica (esqueleto até o SITES-5)
+marcas/sr-gj/            SR Gestão Jurídica (SITES-5: páginas, 43 posts do blog, _redirects)
 scripts/                 marca.mjs (roda o Astro para uma marca) e checar-links.mjs
 ```
 

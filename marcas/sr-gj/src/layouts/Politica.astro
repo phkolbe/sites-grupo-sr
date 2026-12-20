@@ -1,0 +1,51 @@
+---
+// Layout das políticas e dos termos (páginas em Markdown em src/pages/). O texto é o do Wix, sem mudança.
+import Base from '@tema/layouts/Base.astro';
+
+interface Props {
+  frontmatter: { titulo: string };
+}
+const { frontmatter } = Astro.props;
+---
+
+<Base titulo={frontmatter.titulo}>
+  <section class="faixa politica">
+    <div class="dentro politica__dentro">
+      <h1>{frontmatter.titulo}</h1>
+      <div class="politica__texto">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .politica {
+    background: var(--cor-clara);
+  }
+  .politica__dentro {
+    max-width: 860px;
+  }
+  .politica h1 {
+    color: var(--cor-primaria);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0 0 1.6rem;
+  }
+  .politica__texto {
+    color: var(--cor-primaria);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .politica__texto :global(h2) {
+    font-size: 1.3rem;
+    margin: 2rem 0 0.8rem;
+  }
+  .politica__texto :global(h3) {
+    font-size: 1.1rem;
+    margin: 1.6rem 0 0.6rem;
+  }
+  .politica__texto :global(a) {
+    color: var(--cor-destaque);
+    overflow-wrap: anywhere;
+  }
+</style>

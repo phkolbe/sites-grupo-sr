@@ -1,19 +1,69 @@
-/* Identidade da SR Gestão Jurídica (a completar no SITES-5).
-   Avenir e Futura são licenciadas pelo Wix: entram Nunito Sans e Jost, gratuitas e parecidas; a Montserrat continua. */
+/* Identidade da SR Gestão Jurídica.
+   Fontes: Montserrat (a mesma do Wix); Nunito Sans no lugar da Avenir, Jost no lugar da Futura e Arimo no lugar da
+   Helvetica, que são licenciadas pelo Wix. */
 @import '@fontsource/montserrat/400.css';
 @import '@fontsource/montserrat/700.css';
+@import '@fontsource/nunito-sans/300.css';
+@import '@fontsource/nunito-sans/400.css';
+@import '@fontsource/nunito-sans/800.css';
+@import '@fontsource/jost/300.css';
+@import '@fontsource/arimo/400.css';
+@import '@fontsource/arimo/700.css';
 
 :root {
   --cor-primaria: #012f49; /* azul-marinho */
-  --cor-escura: #242e3f; /* grafite */
+  --cor-escura: #242e3f; /* azul-grafite do cabeçalho e do rodapé */
   --cor-destaque: #b2804d; /* dourado */
-  --cor-terra: #242e3f;
-  --cor-clara: #e6f0ff; /* azul-gelo */
-  --cor-acao: #10c379; /* verde dos botões */
-  --cor-texto: #242e3f;
-  --cabecalho-fundo: #012f49;
+  --cor-clara: #e6f0ff; /* azul-claro do fundo */
+  --cor-acao: #10c379; /* verde */
+  --cor-texto: #012f49;
+  --cabecalho-fundo: #242e3f;
+  --rodape-fundo: #242e3f;
+  --rodape-texto: #fff;
 
   --fonte-titulo: 'Montserrat', system-ui, sans-serif;
-  --fonte-texto: 'Montserrat', system-ui, sans-serif;
-  --fonte-menu: 'Montserrat', system-ui, sans-serif;
+  --fonte-texto: 'Nunito Sans', system-ui, sans-serif;
+  --fonte-menu: 'Nunito Sans', system-ui, sans-serif;
+  --fonte-futura: 'Jost', 'Nunito Sans', system-ui, sans-serif;
+  --fonte-helvetica: 'Arimo', Helvetica, Arial, sans-serif;
+
+  --largura: 980px;
+  --altura-cabecalho: 120px;
+  --menu-espaco: 1.6rem;
+  --menu-caixa: none;
+  --menu-tamanho: 1rem;
+  --menu-peso: 300;
+  --nome-cor: #b2804d;
+  --nome-tamanho: 2rem;
+}
+@media (max-width: 820px) {
+  :root {
+    --altura-cabecalho: 72px;
+  }
+}
+
+/* Botão do Wix: dourado, borda grafite, cantos redondos. */
+.botao-gj {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 14rem;
+  padding: 0.55rem 1.6rem;
+  border: 2px solid var(--cor-escura);
+  border-radius: 55px;
+  background: var(--cor-destaque);
+  color: var(--cor-escura);
+  font-family: var(--fonte-menu);
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.botao-gj:hover {
+  filter: brightness(1.08);
+}
+
+/* No Wix o fundo das páginas é quase branco; o azul-claro aparece só em blocos (mosaico, carrossel, fundadora). */
+body {
+  background: #fafafa;
 }

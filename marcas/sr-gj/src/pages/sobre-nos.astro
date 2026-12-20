@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import lobby from '../imagens/lobby-escritorio.jpg';
+import metodo from '../imagens/nosso-metodo.jpg';
+import sarah from '../imagens/sarah-resende.jpg';
+
+const cartoes = [
+  {
+    foto: lobby,
+    titulo: 'O que nos move',
+    texto: 'Transformar a forma como advogados e escritórios gerem seu negócio',
+    href: '/o-que-nos-move',
+  },
+  {
+    foto: metodo,
+    titulo: 'Nosso método',
+    texto: 'Diagnóstico,  estruturação de processos, gestão, automações e melhoria contínua.',
+    href: '/nosso-metodo',
+  },
+  {
+    foto: sarah,
+    titulo: 'Fundadora',
+    texto: 'Fundadora e Especialista em Gestão Jurídica',
+    href: '/fundadora',
+  },
+];
+---
+
+<Base titulo="Sobre nós" descricao="Conheça a SR Gestão Jurídica: o que nos move, o nosso método e quem está à frente.">
+  <section class="faixa sobre">
+    <div class="dentro">
+      <h1 class="sr-only">Sobre nós</h1>
+      <ul class="sobre__cartoes">
+        {
+          cartoes.map((c) => (
+            <li>
+              <a href={c.href} class="cartao">
+                <Image class="cartao__foto" src={c.foto} alt="" widths={[300, 600]} sizes="(max-width: 700px) 100vw, 292px" />
+                <h2>{c.titulo}</h2>
+                <p>{c.texto}</p>
+                <span class="cartao__mais">Saiba mais</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sobre {
+    padding-top: clamp(2rem, 6vw, 6rem);
+  }
+  .sobre__cartoes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.25rem;
+  }
+  .cartao {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--cor-destaque);
+    text-decoration: none;
+  }
+  .cartao__foto {
+    width: 100%;
+    aspect-ratio: 292 / 300;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+  .cartao h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    text-align: center;
+    margin: 2rem 0 1.6rem;
+  }
+  .cartao p {
+    flex: 1;
+    margin: 0 0 1.6rem;
+    text-align: justify;
+  }
+  .cartao__mais {
+    align-self: center;
+    font-family: var(--fonte-titulo);
+    text-decoration: underline;
+  }
+  .cartao:hover h2 {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .sobre__cartoes {
+      grid-template-columns: 1fr;
+      max-width: 24rem;
+      margin: 0 auto;
+    }
+  }
+</style>

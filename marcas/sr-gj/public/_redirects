@@ -1,0 +1,28 @@
+# Endereços antigos do Wix que mudaram ou não existem no site novo (Cloudflare Pages, 301 = permanente).
+# Endereço com acento entra duas vezes: como está e codificado (%C3%B3...), porque o pedido pode vir de um jeito ou de outro.
+# Os posts (/post/<slug>), o /blog e as políticas continuam nos mesmos endereços.
+/copy-of-sobre-nós                                   /o-que-nos-move   301
+/copy-of-sobre-n%C3%B3s                              /o-que-nos-move   301
+/copy-of-o-que-nos-move                              /nosso-metodo     301
+/copy-of-o-método-sr-gestão-jurídica                 /fundadora        301
+/copy-of-o-m%C3%A9todo-sr-gest%C3%A3o-jur%C3%ADdica  /fundadora        301
+/cópia-sobre-nós                                     /fundadora        301
+/c%C3%B3pia-sobre-n%C3%B3s                           /fundadora        301
+/book-online                                         /mentoria         301
+/service-page/*                                      /mentoria         301
+/booking-calendar/*                                  /mentoria         301
+/pricing-plans/*                                     /planos           301
+/profile/*                                           /fundadora        301
+/blog/hashtags/*                                     /blog             301
+/blog/categories/*                                   /blog             301
+/blog/page/*                                         /blog             301
+/search                                              /blog             301
+/home                                                /                 301
+# Os sitemaps parciais do Wix viram o sitemap único.
+/blog-posts-sitemap.xml                              /sitemap.xml      301
+/blog-categories-sitemap.xml                         /sitemap.xml      301
+/pages-sitemap.xml                                   /sitemap.xml      301
+/booking-services-sitemap.xml                        /sitemap.xml      301
+/pricing-plans-sitemap.xml                           /sitemap.xml      301
+/member-profiles_p_author-profile-chunk-sitemap.xml  /sitemap.xml      301
+/member-profiles_p_first-chunk-sitemap.xml           /sitemap.xml      301

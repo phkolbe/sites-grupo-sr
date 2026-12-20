@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import { postsPublicados, dataPorExtenso, minutosDeLeitura, urlDoPost } from '../lib/posts';
+
+const posts = await postsPublicados();
+---
+
+<Base
+  titulo="Blog"
+  descricao="Sua fonte de conhecimento sobre Gestão: artigos da SR Gestão Jurídica sobre gestão jurídica, controladoria, Legal Operations e finanças do escritório."
+>
+  <section class="faixa blog">
+    <div class="dentro">
+      <h1>Sua fonte de conhecimento sobre Gestão</h1>
+      <p class="blog__filtro"><a href="/blog" aria-current="page">Todos os posts</a></p>
+      <ul class="blog__lista">
+        {
+          posts.map((p, i) => (
+            <li>
+              <article class="cartao">
+                {p.data.capa && (
+                  <a href={urlDoPost(p)} class="cartao__capa" tabindex="-1" aria-hidden="true">
+                    <Image
+                      src={p.data.capa}
+                      alt=""
+                      widths={[320, 640]}
+                      sizes="(max-width: 700px) 100vw, 316px"
+                      loading={i < 6 ? 'eager' : 'lazy'}
+                    />
+                  </a>
+                )}
+                <div class="cartao__texto">
+                  <p class="cartao__meta">
+                    <time datetime={p.data.data.toISOString()}>{dataPorExtenso(p.data.data)}</time> ·{' '}
+                    {minutosDeLeitura(p.body)} min de leitura
+                  </p>
+                  <h2>
+                    <a href={urlDoPost(p)}>{p.data.titulo}</a>
+                  </h2>
+                  <p class="cartao__resumo">{p.data.resumo}</p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .blog h1 {
+    color: var(--cor-destaque);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    margin: 1rem 0 2.5rem;
+  }
+  .blog__filtro {
+    margin: 0 0 1.5rem;
+  }
+  .blog__filtro a {
+    color: var(--cor-primaria);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .blog__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .cartao {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid rgb(1 47 73 / 0.12);
+  }
+  .cartao__capa img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 316 / 237;
+    height: auto;
+    object-fit: cover;
+  }
+  .cartao__texto {
+    padding: 1.4rem 1.5rem 1.8rem;
+    color: var(--cor-primaria);
+  }
+  .cartao__meta {
+    font-size: 0.8rem;
+    margin: 0 0 0.8rem;
+  }
+  .cartao h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin: 0 0 0.8rem;
+  }
+  .cartao h2 a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+  }
+  .cartao h2 a:hover {
+    color: var(--cor-destaque);
+  }
+  .cartao__resumo {
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .blog__lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .blog__lista {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

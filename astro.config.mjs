@@ -27,6 +27,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Os posts da SR GJ vêm do Wix: aspas e reticências ficam como a Sarah escreveu (sem aspas curvas automáticas).
+  markdown: { smartypants: MARCA !== 'sr-gj' },
   vite: {
     resolve: {
       alias: {

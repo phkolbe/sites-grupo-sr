@@ -9,10 +9,18 @@ interface Props {
 const { marca } = Astro.props;
 ---
 
-<a class="whats" href={linkWhatsapp(marca)} target="_blank" rel="noopener">
-  <Icone rede="whatsapp" tamanho={22} />
-  <span>Vamos conversar pelo WhatsApp!</span>
-</a>
+{
+  marca.botaoWhatsapp === 'redondo' ? (
+    <a class="whats whats--redondo" href={linkWhatsapp(marca)} target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+      <Icone rede="whatsapp" tamanho={30} />
+    </a>
+  ) : (
+    <a class="whats" href={linkWhatsapp(marca)} target="_blank" rel="noopener">
+      <Icone rede="whatsapp" tamanho={22} />
+      <span>Vamos conversar pelo WhatsApp!</span>
+    </a>
+  )
+}
 
 <style>
   .whats {
@@ -34,6 +42,18 @@ const { marca } = Astro.props;
   }
   .whats:hover {
     background: var(--cor-escura);
+  }
+  .whats--redondo {
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    background: #25d366;
+    border: 0;
+  }
+  .whats--redondo:hover {
+    background: #1ebe5a;
   }
   @media (max-width: 600px) {
     .whats span {

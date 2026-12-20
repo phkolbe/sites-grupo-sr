@@ -1,0 +1,131 @@
+---
+// No Wix: /book-online (lista de serviços) e /service-page/mentoria-individual-… (a página do serviço), com
+// agendamento pelo Wix Bookings. Aqui o "Agendar" abre o WhatsApp com a mensagem pronta (decisão do Paulo, SITES-5).
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import { whatsappCom } from '@marca/marca';
+import mentoria from '../imagens/mentoria.jpg';
+
+const agendar = whatsappCom(
+  'Olá! Gostaria de agendar a Mentoria Individual — SR Gestão Jurídica (sessão avulsa de 1 hora, R$ 480).',
+);
+---
+
+<Base
+  titulo="Mentoria Individual"
+  descricao="Mentoria Individual — SR Gestão Jurídica: sessão avulsa, planos mensais, semestrais, anuais e mentoria assíncrona."
+>
+  <section class="faixa mentoria">
+    <div class="dentro mentoria__dentro">
+      <Image class="mentoria__foto" src={mentoria} alt="" widths={[600, 1200]} sizes="(max-width: 980px) 100vw, 980px" loading="eager" />
+      <nav class="mentoria__trilha" aria-label="Você está em">
+        <a href="/">Página inicial</a> <span aria-hidden="true">›</span> <span>Mentoria Individual — SR Gestão Jurídica</span>
+      </nav>
+      <div class="mentoria__topo">
+        <div>
+          <h1>Mentoria Individual — SR Gestão Jurídica</h1>
+          <p class="mentoria__sub">
+            Sessão avulsa, planos mensais, semestrais, anuais e mentoria assíncrona — escolha o seu formato.
+          </p>
+          <ul class="mentoria__dados">
+            <li>1 h</li>
+            <li>R$ 480</li>
+            <li>Online</li>
+          </ul>
+        </div>
+        <div class="mentoria__botoes">
+          <a class="botao-gj" href={agendar} target="_blank" rel="noopener">Agendar</a>
+          <a class="mentoria__planos" href="/planos">Conferir planos</a>
+        </div>
+      </div>
+
+      <h2>Descrição do serviço</h2>
+      <div class="mentoria__descricao">
+        <p>
+          A mentoria é individual, personalizada e desenvolvida a partir de um diagnóstico profundo sobre quem você é,
+          onde está e onde quer chegar.
+        </p>
+        <p>
+          Áreas de atuação: gestão de escritórios, administração, controladoria jurídica, faturamento, Legal Ops,
+          desenvolvimento de carreira na área jurídica e muito mais.
+        </p>
+        <p>⭐ PLANOS COM DESCONTO DISPONÍVEIS:</p>
+        <p>Sessão Avulsa | Mensal | Semestral | Anual | Assíncrona WhatsApp</p>
+        <p>👉 Acesse a página de <a href="/planos">Planos</a> e escolha o formato ideal para você.</p>
+        <p>Sessão avulsa: R$ 480,00 | 1 hora | Online via videochamada.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mentoria {
+    background: #fff;
+    color: var(--cor-primaria);
+  }
+  .mentoria__foto {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    display: block;
+  }
+  .mentoria__trilha {
+    font-size: 0.9rem;
+    margin: 1.6rem 0 2rem;
+  }
+  .mentoria__trilha a {
+    color: var(--cor-primaria);
+  }
+  .mentoria__topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgb(1 47 73 / 0.15);
+  }
+  .mentoria h1 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    margin: 0 0 1rem;
+  }
+  .mentoria__sub {
+    margin: 0 0 1.2rem;
+  }
+  .mentoria__dados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mentoria__botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    min-width: 14rem;
+  }
+  .mentoria__planos {
+    text-align: center;
+    color: var(--cor-primaria);
+  }
+  .mentoria h2 {
+    font-size: 1.4rem;
+    margin: 2.2rem 0 1rem;
+  }
+  .mentoria__descricao {
+    line-height: 1.7;
+  }
+  .mentoria__descricao a {
+    color: var(--cor-destaque);
+  }
+  @media (max-width: 700px) {
+    .mentoria__topo {
+      flex-direction: column;
+    }
+    .mentoria__botoes {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+// No Wix: /pricing-plans/plans-pricing, com pagamento pelo Wix. Aqui o "Comprar" abre o WhatsApp com o nome do
+// plano na mensagem (decisão do Paulo, SITES-5). Preços e textos iguais aos do Wix.
+import Base from '@tema/layouts/Base.astro';
+import { whatsappCom } from '@marca/marca';
+
+const planos = [
+  {
+    nome: 'Sessão Avulsa',
+    preco: 'R$ 480',
+    periodo: '',
+    descricao: [
+      'Ideal para um primeiro contato com a mentoria ou para quem prefere flexibilidade total. Uma sessão de 1 hora com diagnóstico e orientação personalizada, sem compromisso de recorrência.',
+      'Valor por sessão: R$ 480,00',
+    ],
+    validade: 'Válido por 1 mês',
+    itens: ['1 sessão individual de 1 hora', 'Diagnóstico e plano de orientação personalizada'],
+  },
+  {
+    nome: 'Mensal',
+    preco: 'R$ 900',
+    periodo: 'Todo mês',
+    descricao: [
+      '2 encontros de 1 hora por mês. Acompanhamento contínuo com plano personalizado, desenvolvido a partir do seu diagnóstico profissional. Renovação mensal — cancele quando quiser.',
+      'Valor por sessão: R$ 450,00',
+      'Economia de R$ 30 por sessão em relação à sessão avulsa.',
+    ],
+    validade: '',
+    itens: [
+      '2 sessões individuais de 1 hora por mês',
+      'Plano personalizado a partir do seu diagnóstico',
+      'Cancelável a qualquer momento',
+    ],
+  },
+  {
+    nome: 'Semestral',
+    preco: 'R$ 840',
+    periodo: 'Todo mês',
+    descricao: [
+      '2 encontros de 1 hora por mês durante 6 meses. O formato ideal para quem quer resultados reais com acompanhamento de médio prazo e compromisso com a própria evolução.',
+      'Valor por sessão: R$ 420,00',
+      'Economia de R$ 60 por sessão em relação à sessão avulsa.',
+    ],
+    validade: 'Válido por 6 meses',
+    itens: [
+      '2 sessões individuais de 1 hora por mês',
+      'Plano personalizado a partir do seu diagnóstico',
+      '6 meses de acompanhamento contínuo',
+    ],
+  },
+  {
+    nome: 'Anual',
+    preco: 'R$ 800',
+    periodo: 'Todo mês',
+    descricao: [
+      '2 encontros de 1 hora por mês durante 12 meses. O melhor custo-benefício para quem está comprometida com o desenvolvimento e a transformação de longo prazo.',
+      'Valor por sessão: R$ 400,00',
+      'Economia de R$ 80 por sessão em relação à sessão avulsa.',
+    ],
+    validade: 'Válido por 12 meses',
+    itens: [
+      '2 sessões individuais de 1 hora por mês',
+      'Plano personalizado a partir do seu diagnóstico',
+      '12 meses de acompanhamento e evolução contínua',
+      'Melhor custo-benefício entre todos os planos',
+    ],
+  },
+  {
+    nome: 'Assíncrona — WhatsApp',
+    preco: 'R$ 700',
+    periodo: 'Todo mês',
+    descricao: [
+      'Mentoria contínua via WhatsApp ao longo do mês. Troca de mensagens, orientações, revisão de materiais e feedback no seu ritmo — sem necessidade de agendar encontros fixos.',
+      'Ideal para quem tem agenda imprevísível ou prefere flexibilidade total no acompanhamento.',
+    ],
+    validade: '',
+    itens: [
+      'Atendimento assíncrono via WhatsApp durante todo o mês',
+      'Orientações, feedback e revisão de materiais',
+      'Sem horário fixo — responde no seu ritmo',
+    ],
+  },
+];
+---
+
+<Base
+  titulo="Planos de mentoria"
+  descricao="Escolha seu plano de mentoria: sessão avulsa, mensal, semestral, anual ou assíncrona pelo WhatsApp."
+>
+  <section class="faixa planos">
+    <div class="dentro">
+      <h1>Escolha seu plano pago</h1>
+      <ul class="planos__lista">
+        {
+          planos.map((p) => (
+            <li class="plano">
+              <h2>{p.nome}</h2>
+              <p class="plano__preco">
+                {p.preco}
+                {p.periodo && <span>{p.periodo}</span>}
+              </p>
+              <div class="plano__descricao">
+                {p.descricao.map((d) => (
+                  <p>{d}</p>
+                ))}
+                {p.validade && <p class="plano__validade">{p.validade}</p>}
+              </div>
+              <a
+                class="botao-gj plano__comprar"
+                href={whatsappCom(`Olá! Tenho interesse no plano de mentoria "${p.nome}" (${p.preco}${p.periodo ? ' por mês' : ''}).`)}
+                target="_blank"
+                rel="noopener"
+              >
+                Comprar
+              </a>
+              <ul class="plano__itens">
+                {p.itens.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .planos {
+    color: var(--cor-primaria);
+  }
+  .planos h1 {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin: 0 0 2.5rem;
+  }
+  .planos__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+    gap: 1.4rem;
+  }
+  .plano {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid rgb(1 47 73 / 0.15);
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+  }
+  .plano h2 {
+    font-size: 1.3rem;
+    margin: 0 0 1rem;
+  }
+  .plano__preco {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 2.4rem;
+    margin: 0 0 1.2rem;
+  }
+  .plano__preco span {
+    display: block;
+    font-family: var(--fonte-texto);
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+  .plano__descricao {
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .plano__descricao p {
+    margin: 0 0 0.8rem;
+  }
+  .plano__validade {
+    font-weight: 800;
+  }
+  .plano__comprar {
+    min-width: 0;
+    margin: 1rem 0 1.4rem;
+  }
+  .plano__itens {
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+    padding: 1.2rem 0 0 1.2rem;
+    border-top: 1px solid rgb(1 47 73 / 0.15);
+  }
+  .plano__itens li {
+    margin-bottom: 0.5rem;
+  }
+</style>

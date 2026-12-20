@@ -1,0 +1,217 @@
+---
+// No Wix: /copy-of-o-que-nos-move (o _redirects leva o endereço antigo para cá). Os 5 passos eram um carrossel.
+import Base from '@tema/layouts/Base.astro';
+import OuvirVoce from '../componentes/OuvirVoce.astro';
+
+const passos = [
+  {
+    titulo: '1. Diagnóstico estratégico',
+    textos: [
+      'Analisamos toda a operação jurídica, seja de um advogado autônomo ou de um escritório para  identificar gargalos, retrabalhos e oportunidades de crescimento.',
+      'O objetivo é construir uma base sólida para decisões mais assertivas e rentáveis.',
+    ],
+  },
+  {
+    titulo: '2. Estruturação de processos',
+    textos: [
+      'Desenhamos rotinas claras e práticas, adaptadas à realidade de cada cliente.',
+      'Com processos bem definidos, o trabalho flui com eficiência, reduz erros e melhora a experiência do cliente.',
+    ],
+  },
+  {
+    titulo: '3. Gestão financeira aplicada ao Direito',
+    textos: [
+      'Transformamos números em clareza e estratégia.Implantamos controles financeiros que permitem acompanhar honorários, custos e rentabilidade, ajudando o advogado a enxergar o negócio como uma empresa.',
+    ],
+  },
+  {
+    titulo: '4. Tecnologia e automação',
+    textos: [
+      'Apoiamos a adoção de ferramentas digitais que simplificam a rotina e economizam tempo.',
+      'Nosso foco é usar a tecnologia de forma inteligente, conectando pessoas, prazos e resultados.',
+    ],
+  },
+  {
+    titulo: '5. Melhoria contínua e sustentabilidade',
+    textos: [
+      'Acompanhamos a evolução do negócio, ajustando indicadores e fluxos para garantir crescimento real.',
+    ],
+  },
+];
+---
+
+<Base
+  titulo="O Método SR Gestão Jurídica"
+  descricao="Nossa forma de trabalhar: diagnóstico estratégico, estruturação de processos, gestão financeira, tecnologia e melhoria contínua."
+>
+  <section class="metodo">
+    <h1>Nossa forma de trabalhar</h1>
+    <div class="carrossel" aria-roledescription="carrossel" aria-label="Os 5 passos do método">
+      <button class="carrossel__seta carrossel__seta--ant" type="button" aria-label="Anterior">
+        <svg viewBox="0 0 12 22" width="14" height="26" aria-hidden="true"><path d="M11 1 1 11l10 10" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+      </button>
+      <ol class="carrossel__trilho">
+        {
+          passos.map((p, i) => (
+            <li class="carrossel__slide" id={`passo-${i + 1}`} aria-label={`${i + 1} de ${passos.length}`}>
+              <h2>{p.titulo}</h2>
+              {p.textos.map((t) => (
+                <p>{t}</p>
+              ))}
+            </li>
+          ))
+        }
+      </ol>
+      <button class="carrossel__seta carrossel__seta--prox" type="button" aria-label="Próximo">
+        <svg viewBox="0 0 12 22" width="14" height="26" aria-hidden="true"><path d="m1 1 10 10L1 21" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+      </button>
+      <nav class="carrossel__pontos" aria-label="Passos">
+        {passos.map((_, i) => <a href={`#passo-${i + 1}`} aria-label={`Passo ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} />)}
+      </nav>
+    </div>
+    <div class="metodo__frase">
+      <p>SR Gestão Jurídica: Excelência para resultados reais.</p>
+      <p>Gestão que gera clareza, eficiência e crescimento para advogados e escritórios de qualquer porte.</p>
+    </div>
+  </section>
+  <OuvirVoce />
+</Base>
+
+<script>
+  // Carrossel por rolagem (scroll-snap): as setas e os pontos só movem a rolagem.
+  const trilho = document.querySelector<HTMLElement>('.carrossel__trilho');
+  const pontos = [...document.querySelectorAll<HTMLAnchorElement>('.carrossel__pontos a')];
+  if (trilho) {
+    const n = pontos.length;
+    let atual = 0;
+    let movendo = false; // rolagem pedida pelas setas ou pelos pontos
+    let fimMovendo: number | undefined;
+    const marcar = () =>
+      pontos.forEach((p, j) => (j === atual ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+    const ir = (i: number) => {
+      atual = (i + n) % n;
+      marcar();
+      movendo = true;
+      clearTimeout(fimMovendo);
+      fimMovendo = window.setTimeout(() => (movendo = false), 1500);
+      trilho.scrollTo({ left: atual * trilho.clientWidth, behavior: 'smooth' });
+    };
+    document.querySelector('.carrossel__seta--ant')?.addEventListener('click', () => ir(atual - 1));
+    document.querySelector('.carrossel__seta--prox')?.addEventListener('click', () => ir(atual + 1));
+    pontos.forEach((p, i) =>
+      p.addEventListener('click', (e) => {
+        e.preventDefault();
+        ir(i);
+      }),
+    );
+    // Quem arrasta com o dedo muda o passo pela rolagem: acerta o atual quando ela para.
+    let espera: number | undefined;
+    trilho.addEventListener('scrollend', () => (movendo = false));
+    trilho.addEventListener('scroll', () => {
+      if (movendo) return;
+      clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+        marcar();
+      }, 150);
+    });
+  }
+</script>
+
+<style>
+  .metodo {
+    background: var(--cor-escura);
+    padding: 2.4rem 0 4rem;
+    text-align: center;
+  }
+  .metodo h1 {
+    color: var(--cor-destaque);
+    font-size: clamp(1.6rem, 4vw, 1.9rem);
+    font-weight: 700;
+    margin: 0 var(--margem) 3rem;
+  }
+  .carrossel {
+    position: relative;
+    background: var(--cor-clara);
+    color: var(--cor-escura);
+  }
+  .carrossel__trilho {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .carrossel__trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .carrossel__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    min-height: 29.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem clamp(3rem, 12vw, 7.5rem) 4rem;
+  }
+  .carrossel__slide h2 {
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 700;
+    margin: 0 0 2rem;
+  }
+  .carrossel__slide p {
+    font-size: clamp(1.1rem, 2.2vw, 1.375rem);
+    line-height: 1.5;
+    max-width: 48rem;
+    margin: 0 auto;
+  }
+  .carrossel__seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    background: none;
+    border: 0;
+    padding: 1rem;
+    color: var(--cor-escura);
+    cursor: pointer;
+  }
+  .carrossel__seta--ant {
+    left: clamp(0rem, 3vw, 2rem);
+  }
+  .carrossel__seta--prox {
+    right: clamp(0rem, 3vw, 2rem);
+  }
+  .carrossel__pontos {
+    position: absolute;
+    bottom: 1.4rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+  .carrossel__pontos a {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(36 46 63 / 0.35);
+  }
+  .carrossel__pontos a[aria-current='true'] {
+    background: var(--cor-escura);
+  }
+  .metodo__frase {
+    max-width: 50rem;
+    margin: 4.5rem auto 0;
+    padding: 0 var(--margem);
+    color: var(--cor-destaque);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3.4vw, 2.06rem);
+    line-height: 1.4;
+  }
+  .metodo__frase p {
+    margin: 0;
+  }
+</style>

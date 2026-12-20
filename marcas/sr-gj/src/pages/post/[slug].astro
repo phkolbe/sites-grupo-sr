@@ -1,0 +1,112 @@
+---
+// Cada post no mesmo endereço do Wix: /post/<slug com acentos>. A capa serve só à lista e ao compartilhamento,
+// como no Wix, que mostra no post apenas as imagens do texto.
+import { render } from 'astro:content';
+import Base from '@tema/layouts/Base.astro';
+import { postsPublicados, dataPorExtenso, minutosDeLeitura, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const imagemSocial = post.data.capa?.src;
+---
+
+<Base titulo={post.data.titulo} descricao={post.data.resumo} imagem={imagemSocial} tipo="article">
+  <meta slot="head" property="article:published_time" content={post.data.data.toISOString()} />
+  <section class="faixa post">
+    <p class="post__voltar"><a href="/blog">Todos os posts</a></p>
+    <article class="post__dentro">
+      <p class="post__meta">
+        {post.data.autor} · <time datetime={post.data.data.toISOString()}>{dataPorExtenso(post.data.data)}</time> ·{' '}
+        {minutosDeLeitura(post.body)} min de leitura
+      </p>
+      <h1>{post.data.titulo}</h1>
+      <div class="post__corpo">
+        <Content />
+      </div>
+      {
+        post.data.hashtags.length > 0 && (
+          <p class="post__hashtags">{post.data.hashtags.map((h) => `#${h}`).join(' ')}</p>
+        )
+      }
+    </article>
+  </section>
+</Base>
+
+<style>
+  .post__dentro {
+    max-width: 940px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid rgb(1 47 73 / 0.12);
+    padding: clamp(1.5rem, 6vw, 4.5rem) clamp(1.25rem, 8vw, 6rem);
+  }
+  .post__meta {
+    font-size: 0.85rem;
+    color: var(--cor-primaria);
+    margin: 0 0 1.8rem;
+  }
+  .post h1 {
+    color: var(--cor-primaria);
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    margin: 0 0 2rem;
+  }
+  /* No Wix: 18 px, entrelinha de 27 px, alinhado à esquerda, parágrafos colados. */
+  .post__corpo {
+    color: var(--cor-primaria);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .post__corpo :global(p),
+  .post__corpo :global(li) {
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere; /* separadores "_____" do texto original não alargam a página no celular */
+  }
+  .post__corpo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.5rem 0;
+  }
+  .post__corpo :global(h2),
+  .post__corpo :global(h3),
+  .post__corpo :global(h4) {
+    font-family: var(--fonte-texto);
+    font-weight: 400;
+    margin: 1.6rem 0 0.5rem;
+  }
+  .post__corpo :global(h2) {
+    font-size: 1.6rem;
+  }
+  .post__corpo :global(h3) {
+    font-size: 1.375rem;
+  }
+  .post__corpo :global(h4) {
+    font-size: 1.2rem;
+  }
+  .post__corpo :global(a) {
+    color: var(--cor-destaque);
+    overflow-wrap: anywhere;
+  }
+  .post__hashtags {
+    color: var(--cor-destaque);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+  .post__voltar {
+    max-width: 940px;
+    margin: 0 auto 1.6rem;
+    font-size: 0.85rem;
+  }
+  .post__voltar a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+  }
+  .post__voltar a:hover {
+    color: var(--cor-destaque);
+  }
+</style>

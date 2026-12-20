@@ -5,6 +5,10 @@ export type Rede = 'whatsapp' | 'instagram' | 'facebook' | 'linkedin';
 export interface ItemMenu {
   rotulo: string;
   href: string;
+  /** Subpáginas, abertas num submenu. */
+  filhos?: ItemMenu[];
+  /** Link para fora do site (abre em outra aba). */
+  externo?: boolean;
 }
 
 export interface Marca {
@@ -32,6 +36,14 @@ export interface Marca {
   };
   redes: { rede: Rede; href: string; rotulo: string }[];
   rodape: string;
+  /** Cor da barra do navegador no celular (meta theme-color). */
+  corTema?: string;
+  /** Mostra os ícones das redes no canto do cabeçalho. */
+  redesNoCabecalho?: boolean;
+  /** Links do rodapé (ex.: as políticas); com eles, o rodapé fica em duas colunas. */
+  linksRodape?: ItemMenu[];
+  /** "texto": botão com a frase (padrão); "redondo": só o ícone, verde. */
+  botaoWhatsapp?: 'texto' | 'redondo';
 }
 
 export function linkWhatsapp(m: Marca): string {

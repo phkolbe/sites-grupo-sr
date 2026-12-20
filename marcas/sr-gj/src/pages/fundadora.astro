@@ -1,0 +1,178 @@
+---
+// No Wix: /copy-of-o-método-sr-gestão-jurídica. A página solta /cópia-sobre-nós (o time) foi juntada aqui no fim;
+// o _redirects leva os dois endereços antigos para cá.
+import '@fontsource/playfair-display/400-italic.css';
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import OuvirVoce from '../componentes/OuvirVoce.astro';
+import sarah from '../imagens/sarah-resende.jpg';
+import paulo from '../imagens/paulo-kolbe.jpg';
+import quadro from '../imagens/sr-quadro.jpg';
+
+const time = [
+  { foto: paulo, nome: 'PAULO KOLBE', papel: 'Tecnologia e Inovação' },
+  { foto: quadro, nome: 'VANY CAMANDUCHI', papel: 'Facilities' },
+  { foto: quadro, nome: 'JÚLIA RESENDE', papel: 'Negócios e Estratégias' },
+];
+---
+
+<Base
+  titulo="Quem está à frente da SRGJ"
+  descricao="Sarah Resende, fundadora e especialista em gestão jurídica, e o time da SR Gestão Jurídica."
+>
+  <section class="fundadora">
+    <Image class="fundadora__foto" src={sarah} alt="Sarah Resende" widths={[400, 700]} sizes="(max-width: 760px) 100vw, 618px" />
+    <div class="fundadora__texto">
+      <h1>Sarah<br />Resende</h1>
+      <p class="fundadora__cargo">Fundadora e especialista em gestão jurídica</p>
+      <p>
+        Graduada em Direito e com formação executiva pela FGV e USP, Sarah construiu sua trajetória em grandes
+        escritórios e empresas, onde desenvolveu expertise em gestão, performance e inovação jurídica.
+      </p>
+      <p>
+        Com uma atuação técnica e estratégica, alia conhecimento profundo do Direito à aplicação prática da gestão
+        moderna, tecnologia e inteligência de negócios.
+      </p>
+      <p>
+        Sua experiência abrange controladoria jurídica, legal operations, gestão financeira e administrativa, fluxos
+        processuais, BPO jurídico e financeiro e automação de rotinas.
+      </p>
+      <p>
+        Sarah acredita que resultados reais vêm da clareza de processos, da eficiência operacional e da integração
+        entre pessoas e tecnologia.
+      </p>
+      <ul>
+        <li>MBA Executivo : Gestão com ênfase em Liderança e Inovação - Fundação Getulio Vargas (FGV)</li>
+        <li>Especialização em Qualidade e Produtividade – USP</li>
+        <li>MBA em Gestão Estratégica de Negócios – FMU</li>
+        <li>Bacharel em Direito – Faculdades Integradas Rio Branco</li>
+        <li>Certificações: PSM I (Scrum.org) | SFPC™ (CertiProf) | Management 3.0 Fundamentals</li>
+      </ul>
+      <p>OAB/SP 377.501</p>
+    </div>
+  </section>
+
+  <section class="faixa time">
+    <div class="dentro">
+      <h2>Nosso time</h2>
+      <ul class="time__lista">
+        {
+          time.map((t) => (
+            <li>
+              <Image class="time__foto" src={t.foto} alt="" widths={[200, 400]} sizes="200px" />
+              <p class="time__nome">{t.nome}</p>
+              <p class="time__papel">{t.papel}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <OuvirVoce />
+</Base>
+
+<style>
+  .fundadora {
+    max-width: var(--largura);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 618fr 362fr;
+    background: var(--cor-clara);
+  }
+  .fundadora__foto {
+    width: 100%;
+    height: 100%;
+    min-height: 40rem;
+    object-fit: cover;
+    display: block;
+  }
+  .fundadora__texto {
+    padding: 5.5rem 0.6rem 2.5rem 0.6rem;
+    color: var(--cor-primaria);
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+  .fundadora h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 5.5vw, 3.5rem);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    color: #0d0d0d;
+    margin: 0 0 3rem;
+  }
+  .fundadora__cargo {
+    font-family: var(--fonte-futura);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--cor-destaque);
+  }
+  .fundadora__texto p {
+    text-align: justify;
+    hyphens: auto;
+    margin: 0 0 1.1rem;
+  }
+  .fundadora__texto ul {
+    padding-left: 1.6rem;
+    margin: 0 0 1.4rem;
+  }
+  .fundadora__texto li {
+    margin-bottom: 0.9rem;
+  }
+
+  .time {
+    background: var(--cor-clara);
+    text-align: center;
+  }
+  .time h2 {
+    color: var(--cor-primaria);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin: 0 0 2.5rem;
+  }
+  .time__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .time__foto {
+    width: 12.5rem;
+    height: 12.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 1.2rem;
+  }
+  .time__nome {
+    color: var(--cor-primaria);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+  .time__papel {
+    color: var(--cor-destaque);
+    margin: 0.3rem 0 0;
+  }
+  @media (max-width: 760px) {
+    .fundadora {
+      grid-template-columns: 1fr;
+    }
+    .fundadora__foto {
+      min-height: 0;
+      aspect-ratio: 579 / 680;
+      height: auto;
+    }
+    .fundadora__texto {
+      padding: 2.5rem var(--margem);
+    }
+    .fundadora__texto p {
+      text-align: left;
+    }
+    .time__lista {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
