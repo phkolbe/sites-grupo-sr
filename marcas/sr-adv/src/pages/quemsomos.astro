@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import { marca } from '@marca/marca';
+import { linkWhatsapp } from '@tema/tipos';
+import dados from '../dados/equipe.json';
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../imagens/*.{jpg,jpeg,png}', { eager: true });
+const foto = (arquivo: string) => {
+  const f = fotos[`../imagens/${arquivo}`];
+  if (!f) throw new Error(`foto não encontrada em src/imagens: ${arquivo}`);
+  return f.default;
+};
+const { fundadora, equipe } = dados;
+---
+
+<Base
+  titulo="Quem somos"
+  descricao="Sarah Resende Advocacia atua com excelência em Direito Empresarial, Contratos, Imobiliário e Família. Atendimento personalizado e estratégico, com foco em resultados reais."
+>
+  <section class="faixa sobre">
+    <div class="dentro">
+      <h1 class="titulo-pagina">Quem somos</h1>
+      <div class="sobre__colunas">
+        <div>
+          <h2 class="sobre__nome">{fundadora.nome}</h2>
+          <p class="sobre__cargo">{fundadora.cargo}</p>
+          <div class="justificado">
+            {fundadora.texto.map((p) => <p>{p}</p>)}
+          </div>
+          <p class="sobre__oab">{fundadora.oab}</p>
+          <a class="sobre__fale" href={linkWhatsapp(marca)} target="_blank" rel="noopener">Fale comigo</a>
+        </div>
+        <Image
+          class="sobre__foto"
+          src={foto(fundadora.foto)}
+          alt={`${fundadora.nome}, ${fundadora.cargo.toLowerCase()}`}
+          widths={[460, 920]}
+          sizes="(max-width: 760px) 100vw, 460px"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa equipe" aria-labelledby="titulo-equipe">
+    <div class="dentro">
+      <h2 id="titulo-equipe" class="sr-only">Equipe</h2>
+      <ul class="equipe__grade">
+        {
+          equipe.map((p) => (
+            <li>
+              <Image src={foto(p.foto)} alt={p.nome} width={300} height={300} fit="cover" />
+              <h3>{p.nome}</h3>
+              <p>{p.papel}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sobre {
+    background: var(--cor-clara);
+  }
+  .sobre__colunas {
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .sobre__nome {
+    color: var(--cor-escura);
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .sobre__cargo {
+    color: var(--cor-destaque);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0.5rem 0 1.2rem;
+  }
+  .sobre .justificado p {
+    margin: 0;
+  }
+  .sobre__oab {
+    text-transform: uppercase;
+    margin: 1.5rem 0;
+  }
+  .sobre__fale {
+    display: inline-block;
+    padding: 0.7rem 1.6rem;
+    background: var(--cor-primaria);
+    color: var(--cor-clara);
+    font-family: var(--fonte-menu);
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .sobre__fale:hover {
+    background: var(--cor-escura);
+  }
+  .sobre__foto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 460 / 660;
+    object-fit: cover;
+  }
+
+  .equipe {
+    background: var(--cor-equipe);
+  }
+  .equipe__grade {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .equipe__grade img {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+  }
+  .equipe h3 {
+    color: var(--cor-primaria);
+    font-size: 1.85rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin: 0.9rem 0 0.3rem;
+  }
+  .equipe p {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .sobre__colunas {
+      grid-template-columns: 1fr;
+    }
+    .sobre__foto {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .equipe__grade {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+  }
+</style>

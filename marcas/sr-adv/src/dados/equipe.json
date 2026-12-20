@@ -1,0 +1,19 @@
+{
+  "fundadora": {
+    "nome": "Sarah Resende",
+    "cargo": "Sócia fundadora",
+    "foto": "sarah-resende.jpg",
+    "oab": "Registro OAB 377.501/SP",
+    "texto": [
+      "Graduada em Direito em 2015, com sólida formação acadêmica por renomadas faculdades como USP e FGV, desenvolveu sua carreira no ambiente dinâmico e exigente de grandes escritórios, onde adquiriu ampla experiência jurídica e estratégica.",
+      "Sua atuação é marcada por um profundo conhecimento técnico aliado a uma visão abrangente sobre as necessidades dos clientes e as melhores práticas do mercado jurídico.",
+      "Com habilidades em negociação, análise de risco e solução de conflitos, desenvolveu estratégias jurídicas eficazes e inovadoras, sempre comprometida com a excelência e resultados.",
+      "A combinação de formação acadêmica de excelência e experiência em ambientes de alta performance permitem entregar soluções jurídicas que unem segurança, eficiência e personalização, atendendo às demandas mais complexas e desafiadoras do mercado."
+    ]
+  },
+  "equipe": [
+    { "nome": "Paulo Kolbe", "papel": "Tecnologia e Inovação", "foto": "paulo-kolbe.jpg" },
+    { "nome": "Júlia Resende", "papel": "Negócios e Estratégias", "foto": "sr-quadro.jpg" },
+    { "nome": "Vany Pimentel", "papel": "Facilities", "foto": "sr-quadro.jpg" }
+  ]
+}

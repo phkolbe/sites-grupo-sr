@@ -1,0 +1,32 @@
+# CI leve: build das duas marcas e links internos quebrados.
+# O repositório é público, então os minutos do GitHub Actions não são cobrados.
+# A publicação não passa por aqui: o Cloudflare Pages faz o próprio build a cada push na main.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build das duas marcas
+        run: npm run build
+      - name: Links internos
+        run: npm run links

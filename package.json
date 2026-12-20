@@ -1,0 +1,25 @@
+{
+  "name": "sites-grupo-sr",
+  "private": true,
+  "type": "module",
+  "description": "Sites da Sarah Resende Advocacia e da SR Gestão Jurídica: um tema, uma pasta por marca (Astro, Cloudflare Pages).",
+  "scripts": {
+    "dev:sr-adv": "node scripts/marca.mjs sr-adv dev",
+    "dev:sr-gj": "node scripts/marca.mjs sr-gj dev",
+    "build:sr-adv": "node scripts/marca.mjs sr-adv build",
+    "build:sr-gj": "node scripts/marca.mjs sr-gj build",
+    "preview:sr-adv": "node scripts/marca.mjs sr-adv preview",
+    "build": "npm run build:sr-adv && npm run build:sr-gj",
+    "links": "node scripts/checar-links.mjs dist/sr-adv dist/sr-gj",
+    "check": "npm run build && npm run links"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "astro": "^7.5.2",
+    "simple-icons": "^16.41.0"
+  }
+}

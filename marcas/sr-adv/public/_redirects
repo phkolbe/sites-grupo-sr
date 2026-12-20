@@ -1,0 +1,7 @@
+# Endereços antigos do Wix que não existem no site novo (Cloudflare Pages, 301 = permanente).
+/noticias-artigos/hashtags/*   /noticias-artigos   301
+/noticias-artigos/categories/* /noticias-artigos   301
+/noticias-artigos/page/*       /noticias-artigos   301
+/blog                          /noticias-artigos   301
+/blog/*                        /noticias-artigos   301
+/home                          /                   301

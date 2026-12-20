@@ -1,0 +1,52 @@
+---
+import '../estilos/base.css';
+import '@marca/marca.css';
+import { marca } from '@marca/marca';
+import Cabecalho from '../componentes/Cabecalho.astro';
+import Rodape from '../componentes/Rodape.astro';
+import BotaoWhatsapp from '../componentes/BotaoWhatsapp.astro';
+
+interface Props {
+  /** Título da aba; sem ele, vale o nome da marca. */
+  titulo?: string;
+  descricao?: string;
+  imagem?: string;
+  tipo?: 'website' | 'article';
+}
+const { titulo, descricao = marca.descricao, imagem = marca.imagemSocial, tipo = 'website' } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${marca.sufixoTitulo}` : marca.sufixoTitulo;
+const canonico = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+const imagemAbs = new URL(imagem, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#012f49" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={marca.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={imagemAbs} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body id="topo">
+    <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho marca={marca} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape marca={marca} />
+    <BotaoWhatsapp marca={marca} />
+  </body>
+</html>

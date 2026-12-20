@@ -1,0 +1,57 @@
+---
+import Base from '@tema/layouts/Base.astro';
+import Contatos from '@tema/componentes/Contatos.astro';
+import FaleConosco from '@tema/componentes/FaleConosco.astro';
+import { marca } from '@marca/marca';
+---
+
+<Base
+  titulo="Contato"
+  descricao="Entre em contato com a Sarah Resende Advocacia. Atendimento jurídico estratégico em Barueri e online."
+>
+  <section class="faixa contato">
+    <div class="dentro">
+      <h1 class="titulo-pagina">Contato</h1>
+      <p class="contato__chamada">Conte com a experiência de nossa equipe. Fale conosco para uma consulta.</p>
+      <div class="contato__colunas">
+        <div>
+          <Contatos marca={marca} fundo="claro" redesColoridas />
+          <p class="contato__mapa">
+            <a href={marca.contato.mapa} target="_blank" rel="noopener">Ver o endereço no mapa</a>
+          </p>
+        </div>
+        <FaleConosco marca={marca} fundo="claro" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contato {
+    background: var(--cor-clara);
+  }
+  .contato__chamada {
+    color: var(--cor-primaria);
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    text-transform: uppercase;
+    max-width: 30rem;
+    margin: 0 0 3rem;
+  }
+  .contato__colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .contato__mapa a {
+    display: inline-block;
+    margin-top: 1.3rem;
+    color: var(--cor-primaria);
+    font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    .contato__colunas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

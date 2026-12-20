@@ -1,0 +1,30 @@
+---
+// Ícones das redes, em SVG embutido (sem arquivo do Wix).
+// WhatsApp, Instagram e Facebook vêm do simple-icons (CC0); o LinkedIn não está lá e é desenhado aqui.
+import { siWhatsapp, siInstagram, siFacebook } from 'simple-icons';
+import type { Rede } from '../tipos';
+
+interface Props {
+  rede: Rede;
+  tamanho?: number;
+}
+const { rede, tamanho = 24 } = Astro.props;
+
+const LINKEDIN =
+  'M3 9h4v12H3zM5 2.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.3 2.6 4.3 6V21h-4v-5.5c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H10z';
+const caminhos: Record<Rede, string> = {
+  whatsapp: siWhatsapp.path,
+  instagram: siInstagram.path,
+  facebook: siFacebook.path,
+  linkedin: LINKEDIN,
+};
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={tamanho}
+  height={tamanho}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"><path d={caminhos[rede]}></path></svg>

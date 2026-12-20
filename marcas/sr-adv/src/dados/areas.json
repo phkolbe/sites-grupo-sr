@@ -1,0 +1,70 @@
+[
+  {
+    "titulo": "Empresarial",
+    "resumo": "Contratos, fusões, direito empresarial",
+    "texto": [
+      "Atuamos no Direito Empresarial de forma inovadora e com abordagem estratégica, oferecendo assessoria jurídica personalizada para empresas de todos os portes. Nossa atuação abrange desde a constituição de negócios e elaboração de contratos até governança corporativa, proteção de ativos e resolução de conflitos societários. Prestamos suporte em fusões, aquisições, reestruturações societárias, captação de investimentos e recuperação judicial, garantindo segurança e eficiência em todas as operações empresariais. Com um profundo conhecimento das normas legais e foco na conformidade, ajudamos nossos clientes a minimizar riscos, maximizar oportunidades e alcançar crescimento sustentável em seus negócios."
+    ],
+    "ordemNaHome": 1
+  },
+  {
+    "titulo": "Cível e consumidor",
+    "resumo": "Disputas, obrigações, danos e bens",
+    "texto": [
+      "Pautados na excelência, atuamos na defesa dos direitos de nossos clientes em disputas judiciais, abrangendo tanto questões individuais quanto empresariais.",
+      "Nossa equipe está preparada para lidar com litígios de qualquer complexidade, oferecendo soluções estratégicas e eficientes.",
+      "Também atuamos em demandas relacionadas ao Direito do Consumidor, assegurando o equilíbrio nas relações de consumo e a proteção dos direitos de nossos clientes, sempre com foco em resultados práticos e positivos."
+    ],
+    "ordemNaHome": 2
+  },
+  {
+    "titulo": "Tributário",
+    "resumo": "Impostos, taxas e contribuições",
+    "texto": [
+      "O Direito Tributário regula as relações entre contribuintes e o Estado, abrangendo impostos, taxas e contribuições nas esferas federal, estadual e municipal. Atuamos com planejamento tributário estratégico, defesa em processos administrativos e judiciais, recuperação de créditos fiscais e consultoria para redução de riscos e otimização tributária. Com uma equipe qualificada e atualizada, desenvolvemos soluções personalizadas para minimizar obrigações indevidas, regularizar débitos fiscais e identificar oportunidades de economia para nossos clientes."
+    ],
+    "ordemNaHome": null
+  },
+  {
+    "titulo": "Família e sucessões",
+    "resumo": "União, dissolução, inventário e disputas.",
+    "texto": [
+      "Nossa abordagem combina experiência técnica com sensibilidade, buscando sempre prevenir conflitos e oferecer as melhores soluções para preservar o bem-estar de nossos clientes e suas gerações futuras. Atuamos de forma consultiva, contenciosa e extrajudicial, oferecendo suporte jurídico em temas como divórcios, inventários, testamentos, guarda, adoção, regimes de bens e planejamento sucessório."
+    ],
+    "ordemNaHome": 4
+  },
+  {
+    "titulo": "Previdenciário",
+    "resumo": "Aposentadoria, pensão, auxílios INSS, LOAS",
+    "texto": [
+      "Nossa atuação em Direito Previdenciário é dedicada a garantir que nossos clientes tenham acesso aos benefícios e direitos previstos pela legislação. Oferecemos assessoria completa para planejamento de aposentadorias, revisão de benefícios, regularização de contribuições e concessão de benefícios como pensão por morte, auxílio-doença, salário-maternidade e aposentadoria especial. Atuamos na esfera administrativa e judicial, buscando soluções eficientes e personalizadas para assegurar a proteção previdenciária e a segurança financeira de nossos clientes em todas as fases da vida."
+    ],
+    "ordemNaHome": 3
+  },
+  {
+    "titulo": "Trabalhista",
+    "resumo": "Reclamação trabalhista, contrato de trabalho, danos e indenizações",
+    "texto": [
+      "Atuamos proteção e defesa dos direitos de empregados e empregadores, sempre com foco na prevenção e resolução de conflitos. Oferecemos consultoria para adequação às normas trabalhistas, análise de contratos de trabalho, negociação coletiva e planejamento de políticas de recursos humanos. Na esfera contenciosa, representamos nossos clientes em ações judiciais e administrativas, envolvendo temas como rescisões contratuais, indenizações, assédio moral, direitos previdenciários correlatos e regularização de vínculos empregatícios. Com uma abordagem estratégica e personalizada, oferecemos soluções que promovem o equilíbrio nas relações de trabalho, assegurando conformidade legal e minimizando riscos para nossos clientes."
+    ],
+    "ordemNaHome": null
+  },
+  {
+    "titulo": "Contratos",
+    "resumo": "Negociação, elaboração e resolução de conflitos",
+    "texto": [
+      "Oferecemos segurança jurídica e praticidade nas relações contratuais de nossos clientes. Nossa equipe é especializada na elaboração, análise e revisão de diversos tipos de contratos, incluindo empresariais, civis, imobiliários, trabalhistas e de prestação de serviços, sempre adaptados às demandas específicas de cada negócio ou situação. Nosso compromisso é evitar disputas futuras, assegurando que os contratos expressem claramente a vontade das partes, não seja omisso e estejam em conformidade com a legislação vigente. Além disso, atuamos de forma estratégica na negociação de cláusulas e na solução de conflitos relacionados ao descumprimento de obrigações, proporcionando suporte jurídico completo em todas as etapas contratuais."
+    ],
+    "ordemNaHome": 5
+  },
+  {
+    "titulo": "Imobiliário",
+    "resumo": "Compra e venda, locação, due diligence imobiliária, usucapião, desocupação",
+    "texto": [
+      "Nossa atuação abrange a compra, venda, locação e regularização de imóveis, além da elaboração e análise de contratos imobiliários, escrituras e documentos correlatos.",
+      "Também prestamos assessoria em incorporações, loteamentos, usucapião e questões relacionadas a financiamento imobiliário e disputas possessórias.",
+      "Combinamos conhecimento técnico e experiência prática para garantir segurança jurídica. Nas operações imobiliárias, prevenindo conflitos e defendendo os interesses de nossos clientes de forma eficaz e personalizada, seja na esfera administrativa, judicial ou extrajudicial."
+    ],
+    "ordemNaHome": 6
+  }
+]

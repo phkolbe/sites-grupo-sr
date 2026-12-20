@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '@tema/layouts/Base.astro';
+import { postsPublicados, dataPorExtenso, minutosDeLeitura, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const imagemSocial = post.data.capa?.src;
+---
+
+<Base titulo={post.data.titulo} descricao={post.data.resumo} imagem={imagemSocial} tipo="article">
+  <meta slot="head" property="article:published_time" content={post.data.data.toISOString()} />
+  <section class="faixa post">
+    <article class="dentro post__dentro">
+      <p class="post__voltar"><a href="/noticias-artigos">← Todos os posts</a></p>
+      <h1>{post.data.titulo}</h1>
+      <p class="post__meta">
+        {post.data.autor} · <time datetime={post.data.data.toISOString()}>{dataPorExtenso(post.data.data)}</time> ·{' '}
+        {minutosDeLeitura(post.body)} min de leitura
+      </p>
+      {
+        post.data.capa && (
+          <Image class="post__capa" src={post.data.capa} alt="" widths={[740, 1080]} sizes="(max-width: 780px) 100vw, 740px" />
+        )
+      }
+      <div class="post__corpo">
+        <Content />
+      </div>
+      {
+        post.data.hashtags.length > 0 && (
+          <p class="post__hashtags">{post.data.hashtags.map((h) => `#${h}`).join(' ')}</p>
+        )
+      }
+    </article>
+  </section>
+</Base>
+
+<style>
+  .post {
+    background: #fff;
+  }
+  .post__dentro {
+    max-width: 740px;
+  }
+  .post__voltar a {
+    color: #a69374;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .post h1 {
+    color: var(--cor-escura);
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    margin: 1.2rem 0 0.8rem;
+  }
+  .post__meta {
+    font-family: var(--fonte-menu);
+    font-size: 0.85rem;
+    color: #4d4b4b;
+    margin: 0 0 1.6rem;
+  }
+  .post__capa {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 1.8rem;
+  }
+  .post__corpo {
+    color: #333;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .post__corpo :global(h3) {
+    color: var(--cor-primaria);
+    font-size: 1.35rem;
+    margin: 2rem 0 0.8rem;
+  }
+  .post__hashtags {
+    color: var(--cor-primaria);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+</style>

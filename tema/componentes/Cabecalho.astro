@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import type { Marca } from '../tipos';
+
+interface Props {
+  marca: Marca;
+}
+const { marca } = Astro.props;
+const atual = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const ativo = (href: string) =>
+  href === '/' ? atual === '/' || atual === '/index' : atual === href || atual.startsWith(href + '/');
+---
+
+<header class="cabecalho">
+  <div class="cabecalho__dentro">
+    <a class="cabecalho__logo" href="/" aria-label={`${marca.nome}: início`}>
+      {
+        marca.logo ? (
+          <Image src={marca.logo} alt={marca.nome} height={240} loading="eager" />
+        ) : (
+          <span class="cabecalho__nome">{marca.nome}</span>
+        )
+      }
+    </a>
+    <button class="cabecalho__abrir" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="sr-only">Abrir o menu</span>
+      <span class="cabecalho__barras" aria-hidden="true"></span>
+    </button>
+    <nav id="menu-principal" class="cabecalho__menu" aria-label="Site">
+      <ul>
+        {
+          marca.menu.map((item) => (
+            <li>
+              <a href={item.href} aria-current={ativo(item.href) ? 'page' : undefined}>
+                {item.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('.cabecalho__abrir');
+  const menu = document.getElementById('menu-principal');
+  botao?.addEventListener('click', () => {
+    const aberto = botao.getAttribute('aria-expanded') === 'true';
+    botao.setAttribute('aria-expanded', String(!aberto));
+    menu?.classList.toggle('aberto', !aberto);
+  });
+</script>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cabecalho-fundo);
+    backdrop-filter: blur(2px);
+  }
+  .cabecalho__dentro {
+    max-width: var(--largura);
+    margin: 0 auto;
+    height: var(--altura-cabecalho);
+    padding: 0 var(--margem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .cabecalho__logo img {
+    display: block;
+    width: auto;
+    height: calc(var(--altura-cabecalho) - 14px);
+  }
+  .cabecalho__nome {
+    display: block;
+    padding: 1rem 0;
+    color: var(--cor-clara);
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .cabecalho__menu ul {
+    display: flex;
+    gap: clamp(1rem, 4vw, 4.5rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cabecalho__menu a {
+    font-family: var(--fonte-menu);
+    font-weight: 300;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--cor-clara);
+    text-decoration: none;
+  }
+  .cabecalho__menu a:hover,
+  .cabecalho__menu a[aria-current='page'] {
+    color: var(--cor-destaque);
+  }
+  .cabecalho__abrir {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 0.75rem;
+    cursor: pointer;
+  }
+  .cabecalho__barras,
+  .cabecalho__barras::before,
+  .cabecalho__barras::after {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--cor-clara);
+    position: relative;
+    content: '';
+  }
+  .cabecalho__barras::before {
+    position: absolute;
+    top: -8px;
+  }
+  .cabecalho__barras::after {
+    position: absolute;
+    top: 8px;
+  }
+
+  @media (max-width: 820px) {
+    .cabecalho__abrir {
+      display: block;
+    }
+    .cabecalho__menu {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--cor-escura);
+      padding: 1rem var(--margem) 1.5rem;
+    }
+    .cabecalho__menu.aberto {
+      display: block;
+    }
+    .cabecalho__menu ul {
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .cabecalho__menu a {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+// Endereço, e-mail, telefone e redes. Usado no "Fale conosco" da Home e na página de contato.
+import Icone from './Icone.astro';
+import type { Marca } from '../tipos';
+
+interface Props {
+  marca: Marca;
+  /** "escuro": texto claro sobre fundo azul; "claro": texto azul sobre fundo cinza. */
+  fundo?: 'escuro' | 'claro';
+  redesColoridas?: boolean;
+}
+const { marca, fundo = 'escuro', redesColoridas = false } = Astro.props;
+const { contato } = marca;
+---
+
+<div class:list={['contatos', `contatos--${fundo}`, { 'contatos--coloridas': redesColoridas }]}>
+  <h3>Endereço</h3>
+  <p>{contato.endereco}</p>
+  <h3>Email</h3>
+  <p><a href={`mailto:${contato.email}`}>{contato.email}</a></p>
+  <h3>Telefone</h3>
+  <p>{contato.telefone}</p>
+  <ul class="contatos__redes">
+    {
+      marca.redes.map((r) => (
+        <li>
+          <a href={r.href} target="_blank" rel="noopener" aria-label={r.rotulo} class={`rede-${r.rede}`}>
+            <Icone rede={r.rede} tamanho={24} />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .contatos h3 {
+    color: var(--cor-destaque);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1.1rem 0 0.2rem;
+  }
+  .contatos h3:first-child {
+    margin-top: 0;
+  }
+  .contatos p {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .contatos--escuro,
+  .contatos--escuro a {
+    color: var(--cor-clara);
+  }
+  .contatos--claro,
+  .contatos--claro a {
+    color: var(--cor-primaria);
+  }
+  .contatos a {
+    text-decoration: none;
+  }
+  .contatos a:hover {
+    text-decoration: underline;
+  }
+  .contatos__redes {
+    display: flex;
+    gap: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.3rem 0 0;
+  }
+  .contatos--coloridas .rede-whatsapp {
+    color: #25d366;
+  }
+  .contatos--coloridas .rede-instagram {
+    color: #e4405f;
+  }
+  .contatos--coloridas .rede-facebook {
+    color: #1877f2;
+  }
+  .contatos--coloridas .rede-linkedin {
+    color: #0a66c2;
+  }
+</style>

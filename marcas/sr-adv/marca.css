@@ -1,0 +1,21 @@
+/* Identidade da Sarah Resende Advocacia.
+   Fontes: Montserrat (a mesma do Wix) e Barlow Light no lugar da DIN Next Light, que é licenciada pelo Wix. */
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/700.css';
+@import '@fontsource/barlow/300.css';
+@import '@fontsource/barlow/400.css';
+
+:root {
+  --cor-primaria: #3c5e72; /* azul-petróleo */
+  --cor-escura: #012f49; /* azul-marinho */
+  --cor-destaque: #b2804d; /* dourado */
+  --cor-terra: #373127; /* marrom-escuro */
+  --cor-clara: #ebebeb; /* cinza-claro */
+  --cor-equipe: #b1bcc3; /* cinza-azulado da faixa da equipe */
+  --cor-texto: #012f49;
+  --cabecalho-fundo: rgb(1 47 73 / 0.84);
+
+  --fonte-titulo: 'Montserrat', system-ui, sans-serif;
+  --fonte-texto: 'Montserrat', system-ui, sans-serif;
+  --fonte-menu: 'Barlow', 'Montserrat', system-ui, sans-serif;
+}

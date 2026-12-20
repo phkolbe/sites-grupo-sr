@@ -1,0 +1,86 @@
+---
+import Base from '@tema/layouts/Base.astro';
+import areas from '../dados/areas.json';
+---
+
+<Base
+  titulo="Áreas de atuação"
+  descricao="Assessoria jurídica empresarial, cível e consumidor, tributário, família e sucessões, previdenciário, trabalhista, contratos e imobiliário. Fale com a Sarah Resende Advocacia."
+>
+  <section class="faixa areas">
+    <div class="dentro">
+      <h1 class="titulo-pagina">Áreas de atuação</h1>
+      {
+        areas.map((a, i) => (
+          <article class="area">
+            <header>
+              <h2 class:list={['area__titulo', i % 2 === 0 ? 'area__titulo--marinho' : 'area__titulo--dourado']}>
+                {a.titulo}
+              </h2>
+              <p class="area__resumo">{a.resumo}</p>
+            </header>
+            <div class="area__texto justificado">
+              {a.texto.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .areas {
+    background: var(--cor-clara);
+  }
+  .area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--cor-primaria);
+  }
+  .area:first-of-type {
+    border-top: 0;
+  }
+  .area__titulo {
+    font-size: clamp(2.3rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .area__titulo--marinho {
+    color: var(--cor-escura);
+  }
+  .area__titulo--dourado {
+    color: var(--cor-destaque);
+  }
+  .area__resumo {
+    color: var(--cor-primaria);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1.2rem 0 0;
+  }
+  .area__texto {
+    color: var(--cor-primaria);
+    font-size: 1.15rem;
+  }
+  .area__texto p {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .area {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .area__texto {
+      font-size: 1.05rem;
+    }
+  }
+</style>

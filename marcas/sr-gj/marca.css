@@ -1,0 +1,19 @@
+/* Identidade da SR Gestão Jurídica (a completar no SITES-5).
+   Avenir e Futura são licenciadas pelo Wix: entram Nunito Sans e Jost, gratuitas e parecidas; a Montserrat continua. */
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/700.css';
+
+:root {
+  --cor-primaria: #012f49; /* azul-marinho */
+  --cor-escura: #242e3f; /* grafite */
+  --cor-destaque: #b2804d; /* dourado */
+  --cor-terra: #242e3f;
+  --cor-clara: #e6f0ff; /* azul-gelo */
+  --cor-acao: #10c379; /* verde dos botões */
+  --cor-texto: #242e3f;
+  --cabecalho-fundo: #012f49;
+
+  --fonte-titulo: 'Montserrat', system-ui, sans-serif;
+  --fonte-texto: 'Montserrat', system-ui, sans-serif;
+  --fonte-menu: 'Montserrat', system-ui, sans-serif;
+}

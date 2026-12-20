@@ -1,0 +1,22 @@
+---
+import Base from '@tema/layouts/Base.astro';
+---
+
+<Base titulo="Página não encontrada">
+  <section class="faixa nao-achei">
+    <div class="dentro">
+      <h1 class="titulo-pagina">Página não encontrada</h1>
+      <p>O endereço que você abriu não existe mais ou mudou de lugar.</p>
+      <p><a href="/">Voltar ao início</a> · <a href="/contato">Falar com o escritório</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nao-achei {
+    background: var(--cor-clara);
+    text-align: center;
+    color: var(--cor-primaria);
+    min-height: 50vh;
+  }
+</style>

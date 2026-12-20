@@ -1,0 +1,47 @@
+---
+// Toma o lugar do Wix Chat: um botão fixo que abre a conversa no WhatsApp.
+import Icone from './Icone.astro';
+import { linkWhatsapp, type Marca } from '../tipos';
+
+interface Props {
+  marca: Marca;
+}
+const { marca } = Astro.props;
+---
+
+<a class="whats" href={linkWhatsapp(marca)} target="_blank" rel="noopener">
+  <Icone rede="whatsapp" tamanho={22} />
+  <span>Vamos conversar pelo WhatsApp!</span>
+</a>
+
+<style>
+  .whats {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.2rem;
+    border-radius: 4px;
+    background: var(--cor-primaria);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+    border: 1px solid rgb(255 255 255 / 0.25);
+  }
+  .whats:hover {
+    background: var(--cor-escura);
+  }
+  @media (max-width: 600px) {
+    .whats span {
+      display: none;
+    }
+    .whats {
+      padding: 0.9rem;
+      border-radius: 50%;
+    }
+  }
+</style>

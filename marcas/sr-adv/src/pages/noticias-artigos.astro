@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import { postsPublicados, dataPorExtenso, minutosDeLeitura } from '../lib/posts';
+
+const posts = await postsPublicados();
+---
+
+<Base
+  titulo="Notícias e artigos jurídicos"
+  descricao="Acompanhe as notícias e artigos da Sarah Resende Advocacia. Conteúdo jurídico atualizado e focado em resultados reais."
+>
+  <section class="faixa blog">
+    <div class="dentro">
+      <h1 class="titulo-pagina">Notícias &amp; artigos</h1>
+      <p class="blog__filtro"><a href="/noticias-artigos" aria-current="page">Todos os posts</a></p>
+      <ul class="blog__lista">
+        {
+          posts.map((p) => (
+            <li>
+              <article class="cartao">
+                {p.data.capa && (
+                  <a href={`/post/${p.id}`} class="cartao__capa" tabindex="-1" aria-hidden="true">
+                    <Image src={p.data.capa} alt="" widths={[454, 908]} sizes="(max-width: 760px) 100vw, 454px" />
+                  </a>
+                )}
+                <div class="cartao__texto">
+                  <p class="cartao__meta">
+                    {p.data.autor} · <time datetime={p.data.data.toISOString()}>{dataPorExtenso(p.data.data)}</time> ·{' '}
+                    {minutosDeLeitura(p.body)} min de leitura
+                  </p>
+                  <h2>
+                    <a href={`/post/${p.id}`}>{p.data.titulo}</a>
+                  </h2>
+                  <p class="cartao__resumo">{p.data.resumo}</p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .blog {
+    background: var(--cor-clara);
+  }
+  .blog__filtro {
+    margin: 0 0 1.5rem;
+  }
+  .blog__filtro a {
+    color: #a69374;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .blog__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+  .cartao {
+    display: grid;
+    grid-template-columns: 454px 1fr;
+    background: #fff;
+    border: 1px solid rgb(0 0 0 / 0.08);
+  }
+  .cartao__capa img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 454 / 341;
+    object-fit: cover;
+  }
+  .cartao__texto {
+    padding: 1.6rem 1.8rem;
+    color: #4d4b4b;
+  }
+  .cartao__meta {
+    font-family: var(--fonte-menu);
+    font-size: 0.8rem;
+    margin: 0 0 1rem;
+  }
+  .cartao h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+  .cartao h2 a {
+    color: var(--cor-escura);
+    text-decoration: none;
+  }
+  .cartao h2 a:hover {
+    text-decoration: underline;
+  }
+  .cartao__resumo {
+    margin: 0;
+  }
+  @media (max-width: 760px) {
+    .cartao {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

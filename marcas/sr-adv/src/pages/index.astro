@@ -1,0 +1,283 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@tema/layouts/Base.astro';
+import Contatos from '@tema/componentes/Contatos.astro';
+import FaleConosco from '@tema/componentes/FaleConosco.astro';
+import { marca } from '@marca/marca';
+import areas from '../dados/areas.json';
+import fotoTopo from '../imagens/sao-paulo-horizonte.jpg';
+import fotoFaixa from '../imagens/reuniao-escritorio.jpg';
+
+const naHome = areas
+  .filter((a) => a.ordemNaHome)
+  .sort((a, b) => (a.ordemNaHome ?? 0) - (b.ordemNaHome ?? 0));
+---
+
+<Base
+  titulo="Escritório de advocacia em Barueri"
+  descricao="Escritório de advocacia em Barueri com atendimento humano. Empresarial, cível, família, previdenciário, contratos e imobiliário. Fale com a Sarah Resende Advocacia."
+>
+  <section class="topo">
+    <Image class="topo__foto" src={fotoTopo} alt="" widths={[640, 1024, 1600, 2000]} sizes="100vw" loading="eager" />
+    <div class="topo__texto">
+      <h1>Sarah Resende</h1>
+      <p>Advocacia</p>
+    </div>
+  </section>
+
+  <section class="faixa filosofia">
+    <div class="dentro">
+      <h2>Nossa filosofia</h2>
+      <div class="justificado">
+        <p>
+          Acreditamos que cada desafio é uma oportunidade de criar soluções que vão além do esperado. Nossa missão é
+          resolver problemas com clareza, empatia e profissionalismo, para que nossos clientes possam se concentrar no
+          que realmente importa: a realização de seus sonhos.
+        </p>
+        <p>
+          Com uma abordagem focada no humano, buscamos entender as histórias e objetivos de cada pessoa, porque sabemos
+          que o Direito vai muito além das leis; ele é a ponte que conecta vidas a novas possibilidades.
+        </p>
+        <p>
+          Nosso compromisso é entregar confiança e segurança, enfrentando os obstáculos com determinação e construindo
+          resultados que façam a diferença.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa areas">
+    <div class="dentro">
+      <h2>Áreas de atuação</h2>
+      <ul class="areas__grade">
+        {
+          naHome.map((a, i) => (
+            <li class:list={['areas__quadro', i % 2 === 0 ? 'areas__quadro--marinho' : 'areas__quadro--dourado']}>
+              <a href="/areas-de-atuacao">
+                <span class="areas__numero" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="areas__nome">{a.titulo}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="areas__todas"><a href="/areas-de-atuacao">Todas áreas de atuação</a></p>
+    </div>
+  </section>
+
+  <section class="citacao">
+    <Image class="citacao__foto" src={fotoFaixa} alt="" widths={[640, 1024, 1600, 2000]} sizes="100vw" />
+    <div class="citacao__texto">
+      <p class="citacao__frase">Resolvemos problemas para que sonhos sejam realizados</p>
+      <p class="citacao__autora">Dra. Sarah Resende</p>
+    </div>
+  </section>
+
+  <section class="faixa fale-conosco" id="fale-conosco">
+    <div class="dentro fale-conosco__colunas">
+      <div>
+        <h2>Fale conosco</h2>
+        <Contatos marca={marca} fundo="escuro" />
+      </div>
+      <FaleConosco marca={marca} fundo="escuro" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Topo: foto com véu escuro e o nome por cima. */
+  .topo {
+    position: relative;
+    min-height: min(800px, 92vh);
+    display: grid;
+    place-items: center;
+    background: var(--cor-terra);
+    overflow: hidden;
+    margin-top: calc(-1 * var(--altura-cabecalho)); /* passa por baixo do cabeçalho translúcido, como no Wix */
+  }
+  .topo__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+    opacity: 0.75;
+  }
+  .topo__texto {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    padding: var(--altura-cabecalho) var(--margem) 0;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+  }
+  .topo h1 {
+    font-size: clamp(2.6rem, 7.5vw, 4.75rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .topo p {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--cor-clara);
+    margin: 0.4rem 0 0;
+  }
+
+  .filosofia {
+    background: var(--cor-primaria);
+    color: #fff;
+  }
+  .filosofia h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 1.2rem;
+    color: rgb(255 255 255 / 0.9);
+  }
+  .filosofia p {
+    margin: 0;
+  }
+
+  .areas {
+    background: var(--cor-clara);
+    text-align: center;
+  }
+  .areas h2 {
+    color: var(--cor-primaria);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    margin: 0 0 2rem;
+  }
+  .areas__grade {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    justify-content: center;
+    gap: 1.25rem;
+  }
+  .areas__quadro a {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 240px;
+    padding: 1.6rem 0.8rem;
+    text-decoration: none;
+    color: var(--cor-clara);
+    overflow: hidden;
+    transition: transform 0.15s ease;
+  }
+  .areas__quadro a:hover {
+    transform: translateY(-3px);
+  }
+  .areas__quadro--marinho a {
+    background: var(--cor-escura);
+  }
+  .areas__quadro--dourado a {
+    background: var(--cor-destaque);
+  }
+  .areas__numero {
+    position: absolute;
+    top: 0.6rem;
+    left: 0;
+    right: 0;
+    font-size: 5.9rem;
+    line-height: 1;
+    color: rgb(255 255 255 / 0.12);
+  }
+  .areas__nome {
+    position: relative;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .areas__todas a {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.7rem 1.1rem;
+    border: 2px solid var(--cor-primaria);
+    color: var(--cor-primaria);
+    text-decoration: none;
+  }
+  .areas__todas a:hover {
+    background: var(--cor-primaria);
+    color: #fff;
+  }
+
+  .citacao {
+    position: relative;
+    min-height: 480px;
+    display: grid;
+    place-items: center;
+    background: var(--cor-terra);
+    overflow: hidden;
+  }
+  .citacao__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+  }
+  .citacao__texto {
+    position: relative;
+    max-width: 44rem;
+    text-align: center;
+    color: var(--cor-clara);
+    padding: 3rem var(--margem);
+  }
+  .citacao__frase {
+    font-size: clamp(1.9rem, 4.6vw, 2.95rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .citacao__autora {
+    font-size: clamp(1.4rem, 3vw, 2.05rem);
+    font-weight: 700;
+    margin: 1.6rem 0 0;
+  }
+
+  .fale-conosco {
+    background: var(--cor-primaria);
+    color: var(--cor-clara);
+  }
+  .fale-conosco h2 {
+    color: var(--cor-destaque);
+    font-size: 2.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+  }
+  .fale-conosco__colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .areas__grade {
+      grid-template-columns: repeat(2, minmax(0, 220px));
+    }
+    .areas__quadro a {
+      height: 180px;
+    }
+    .areas__numero {
+      font-size: 4.5rem;
+    }
+    .areas__nome {
+      font-size: 1.05rem;
+    }
+    .fale-conosco__colunas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
