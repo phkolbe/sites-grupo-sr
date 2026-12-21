@@ -7,3 +7,11 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Os endereços *.pages.dev são só para homologação: o Google não deve indexá-los, para não competirem com os
+# domínios definitivos. A regra vale só para esses nomes; o domínio da marca não recebe o cabeçalho.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
