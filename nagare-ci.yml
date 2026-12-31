@@ -1,0 +1,13 @@
+# Como o Nagare CI testa este projeto em casa. Formato: docs/formato.md, em phkolbe/nagare-ci.
+# O GitHub usa a sua própria receita, .github/workflows/ci.yml: mudou lá, muda aqui também.
+projeto: Sites do Grupo SR
+lugar: node 22
+limite: 30
+passos:
+  - baixar: npm ci
+  - montar:
+      nome: Build das duas marcas
+      comando: npm run build
+  - conferir:
+      nome: Links internos
+      comando: npm run links
